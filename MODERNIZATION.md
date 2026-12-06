@@ -15,6 +15,8 @@ so `git diff stage-1-java17 stage-2-boot3` shows exactly one hop.
 | 3b | `stage-3b-boot4` | Boot 3.5.16 → 4.2.0 | 8 | Spring Framework 7.1, Jackson 3 (`tools.jackson`), Hibernate 7.4. Request bodies started failing; only a new test saw it. |
 | 4 | `stage-4-cleanup` | follow-ups | 11 | `RestTemplate` → `RestClient`, forwarded-header properties, and defects from earlier stages found by running the real jar. |
 | 5 | `stage-5-deps` | dependency risks | 25 | Debezium 3.7.1, JJWT 0.13.0, Kafka `listGroups`; tests written against the old behaviour first. |
+| 6 | `stage-6-jwt-fix` | bug fix | 26 | `generateToken` now applies its subject/issuer arguments. |
+| 9 | `stage-9-debezium` | verification | 26 + 1 opt-in | Real Kafka Connect + Debezium + Postgres integration test. |
 
 Per-stage detail is in [`docs/`](docs/); the baseline facts are in [`baseline/README.md`](baseline/README.md).
 
@@ -54,12 +56,12 @@ Recipe output that was wrong or incomplete: half-converted security config; vers
 ## Open risks
 
 - **spring-statemachine** is gone (stage 7): the order and reservation life cycles are plain code (`OrderFlow`, `ReservationFlow`) that reproduce the library's recorded behaviour exactly, quirks included (see `docs/stage-7-statemachine.md`). The quirks are now explicit and can be removed deliberately in a later step.
-- **Debezium 3.7.1.Final**: the jar is only a compile dependency; the connector actually runs inside Kafka Connect and was never exercised against a real one. The version the app bundles should match the one deployed in Kafka Connect.
+- **Debezium 3.7.1.Final**: the app's jar is only a compile dependency; the connector runs inside Kafka Connect. Stage 9 ran `KafkaConnectSetup` against a real Debezium 3.7.1 Connect + Postgres 16 in Docker (`baseline/connect/verify-connect.sh`): connector created, task RUNNING, snapshot and streamed rows reached Kafka, connector deleted. Keep the bundled version equal to the one deployed in Connect.
 - **JJWT 0.13.0** still pulls Jackson 2 (`com.fasterxml.jackson.core`) onto the classpath next to Jackson 3. The old quirk where `generateToken` ignored its subject/issuer arguments was fixed in stage 6.
 - The Redis cache serializer uses unrestricted default typing (same as before); use an allow-list if Redis is ever untrusted.
 - `spring.jackson.use-jackson2-defaults=true` preserves old lenient JSON handling; moving to Jackson 3 defaults needs a client compatibility check.
-- Filter-level security is allow-all (faithful to the original; JWT is enforced by an aspect). Worth a security review.
-- Coverage is characterization-level: write paths beyond orders, Kafka listeners/streams and most state-machine paths aren't tested.
+- Security: JWT checks now run in the Spring Security filter chain (stage 8, `JwtAuthorizationFilter`); unlisted paths are public, as in the original, and CSRF is still disabled. Worth a security review.
+- Coverage is characterization-level: write paths beyond orders, Kafka listeners/streams and multi-event state-machine sequences inside one call aren't covered.
 
 ## Reproduce
 
