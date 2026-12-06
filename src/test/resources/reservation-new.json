@@ -1,0 +1,7 @@
+{"customerId": "123", "currency": "USD", "totalValue": 1000,
+ "hotelReservationList": [{"hotelId": "h1", "hotelName": "Grand", "days": 2, "persons": 2, "startDate": "2026-06-01", "endDate": "2026-06-03", "rate": 200}],
+ "rentalReservationList": [{"primaryDriver": "Jane", "rentalId": "r1", "rentalName": "Hertz", "rentalType": "CAR", "days": 2, "startDate": "2026-06-01", "endDate": "2026-06-03", "rentalVehicleLicense": "ABC123", "rate": 100}],
+ "flightReservationList": [{"passengerName": "Jane Doe", "gender": "F", "flightId": "f1", "airlines": "AA", "fromCity": "NYC", "toCity": "LAX", "journeyDate": "2026-06-01", "rate": 300}],
+ "customerAddress": {"street": "1 Main", "city": "Edison", "state": "NJ", "country": "USA", "zipCode": "08110", "landmark": "x", "phone": "7321002010"},
+ "payment": {"transactionId": "t1", "status": "NEW"},
+ "rollbackOnFailure": true, "totalBookings": 0, "totalRollbacks": 0}
