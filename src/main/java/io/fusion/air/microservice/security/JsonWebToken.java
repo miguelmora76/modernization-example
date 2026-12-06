@@ -419,11 +419,12 @@ public final class JsonWebToken {
 	public String generateToken(String _userId, String _issuer, long _expiryTime,
 								Map<String, Object> _claims, Key key, SignatureAlgorithm algorithm) {
 		long currentTime = System.currentTimeMillis();
-		// JJWT 0.11.5's setClaims() replaced the claims, silently dropping subject/issuer set before it.
-		// claims() now adds to them, so keep the old behaviour by not setting them here:
-		// subject and issuer must be present in _claims (see JsonWebTokenTest).
+		// The explicit subject and issuer arguments win over any "sub"/"iss" in _claims.
+		// (Before stage 6, JJWT's setClaims() replaced them and the arguments were silently lost.)
 		return Jwts.builder()
 				.claims(_claims)
+				.subject(_userId)
+				.issuer(_issuer)
 				.issuedAt(new Date(currentTime))
 				.expiration(new Date(currentTime + _expiryTime))
 				// Key Secret Key or Public/Private Key

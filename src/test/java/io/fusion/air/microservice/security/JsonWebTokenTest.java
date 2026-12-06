@@ -43,14 +43,22 @@ class JsonWebTokenTest {
         assertThat(jwt.getAllClaims(token)).isInstanceOf(Claims.class);
     }
 
-    /** What happens to subject/issuer when the claims map does not carry them. Pins the old behaviour. */
+    /** Stage 6 fix: the subject/issuer arguments are applied even when the claims map lacks them (they were dropped before). */
     @Test
-    void subjectAndIssuerArgumentsWhenClaimsLackThem() {
+    void subjectAndIssuerArgumentsAreApplied() {
         JsonWebToken jwt = jwt();
         String token = jwt.generateToken("jane.doe", "metarivu.com", JsonWebToken.EXPIRE_IN_FIVE_MINS, claims(false));
-        // JJWT 0.11.5 setClaims() replaces the builder's claims, so the earlier setSubject/setIssuer are dropped
-        // and the token then fails the issuer check. Pre-existing quirk, kept as-is by the upgrade.
-        assertThatThrownBy(() -> jwt.getSubjectFromToken(token)).isInstanceOf(io.jsonwebtoken.MissingClaimException.class);
+        assertThat(jwt.getSubjectFromToken(token)).isEqualTo("jane.doe");
+        assertThat(jwt.getIssuerFromToken(token)).isEqualTo("metarivu.com");
+    }
+
+    @Test
+    void argumentsOverrideConflictingClaims() {
+        JsonWebToken jwt = jwt();
+        Map<String, Object> c = claims(true);
+        c.put("sub", "someone.else");
+        String token = jwt.generateToken("jane.doe", "metarivu.com", JsonWebToken.EXPIRE_IN_FIVE_MINS, c);
+        assertThat(jwt.getSubjectFromToken(token)).isEqualTo("jane.doe");
     }
 
     @Test
