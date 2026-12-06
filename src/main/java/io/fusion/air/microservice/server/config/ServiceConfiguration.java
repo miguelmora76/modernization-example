@@ -260,7 +260,7 @@ public class ServiceConfiguration implements Serializable {
 	// @Value("${logging.level}")
 	// private String loggingLevel;
 	
-	@Value("${spring.codec.max-in-memory-size:3MB}")
+	@Value("${spring.http.codecs.max-in-memory-size:3MB}")
 	private String springCodecMaxMemory;
 
 

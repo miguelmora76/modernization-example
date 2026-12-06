@@ -22,6 +22,7 @@ import io.fusion.air.microservice.domain.statemachine.reservation.ReservationEve
 import io.fusion.air.microservice.domain.statemachine.reservation.ReservationState;
 // Spring
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 // Spring State Machine
@@ -43,6 +44,7 @@ import static org.slf4j.LoggerFactory.getLogger;
  */
 
 @Component
+@Configuration
 public class ReservationStateMachineActions {
 
     // Set Logger -> Lookup will automatically determine the class name.

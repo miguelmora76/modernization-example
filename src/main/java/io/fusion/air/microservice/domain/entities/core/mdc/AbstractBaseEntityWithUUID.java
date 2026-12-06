@@ -16,10 +16,10 @@
 package io.fusion.air.microservice.domain.entities.core.mdc;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.hibernate.annotations.GenericGenerator;
-import org.hibernate.annotations.Type;
-
-import javax.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
+import jakarta.persistence.*;
 import java.util.UUID;
 
 /**
@@ -31,14 +31,14 @@ import java.util.UUID;
 public class AbstractBaseEntityWithUUID extends AbstractBaseEntity {
 
     @Id
-    @GeneratedValue(generator = "UUID")
-    @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
+    @GeneratedValue
+    @UuidGenerator
     @Column(name = "uuid", columnDefinition = "char(36)", unique = true)
-    @Type(type = "org.hibernate.type.UUIDCharType")
+    @JdbcTypeCode(SqlTypes.CHAR)
     // Use the Below type if you are using PostgreSQL Database Exclusively
     // And Change the table script UUID data type to uuid
     // @Column(name = "uuid", columnDefinition = "uuid", unique = true)
-    // @Type(type = "org.hibernate.type.PostgresUUIDType")
+    // (remove @JdbcTypeCode: Hibernate 6 maps UUID to the native uuid type by default)
     private UUID uuid;
     // @Size(min = 36, max = 36, message = "The length of ID Name must be 36 characters.")
     // @Pattern(regexp = "^[0-9a-fA-F]{8}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{12}$", message = "Invalid UUID")

@@ -29,12 +29,13 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
 import org.slf4j.MDC;
 
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 
@@ -376,7 +377,7 @@ public final class Utils {
 	 * @return
 	 */
 	public static StandardResponse createErrorResponse(Object _inputErrors, String servicePrefix,
-							 String _errorCode, HttpStatus _httpStatus, String _message) {
+							 String _errorCode, HttpStatusCode _httpStatus, String _message) {
 
 		// Initialize Standard Error Response
 		StandardResponse stdResponse = new StandardResponse();
@@ -391,7 +392,9 @@ public final class Utils {
 		// Add Error Details
 		LinkedHashMap<String,Object> errorData = new LinkedHashMap<String,Object>();
 		errorData.put("code", _httpStatus.value());
-		errorData.put("mesg", _httpStatus.name());
+		// Spring 6 passes HttpStatusCode (may be a non-standard code); keep the enum name for standard ones.
+		HttpStatus resolved = HttpStatus.resolve(_httpStatus.value());
+		errorData.put("mesg", resolved != null ? resolved.name() : String.valueOf(_httpStatus.value()));
 		errorData.put("srv", MDC.get("Service"));
 		errorData.put("reqId", MDC.get("ReqId"));
 		errorData.put("http", MDC.get("Protocol"));

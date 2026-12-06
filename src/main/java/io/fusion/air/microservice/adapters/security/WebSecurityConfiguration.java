@@ -18,20 +18,21 @@ package io.fusion.air.microservice.adapters.security;
 import io.fusion.air.microservice.server.config.ServiceConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
+import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.firewall.StrictHttpFirewall;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.security.web.csrf.CsrfFilter;
 import org.springframework.security.web.csrf.CsrfToken;
 
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.Arrays;
 import java.io.IOException;
 
@@ -41,44 +42,48 @@ import java.io.IOException;
  * @version:
  * @date:
  */
+@Configuration
 @EnableWebSecurity
-public class WebSecurityConfiguration extends WebSecurityConfigurerAdapter {
+public class WebSecurityConfiguration {
 
     @Autowired
     private ServiceConfiguration serviceConfig;
 
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         // Forces All Request to be Secured (HTTPS)
         // http.requiresChannel().anyRequest().requiresSecure();
         String apiPath = serviceConfig.getApiDocPath();
-        http.authorizeRequests()
-                .antMatchers(apiPath + "/**")
-                .permitAll()
-                .and()
+        // Spring Security 5 allowed requests that matched no rule; Spring Security 6 denies them.
+        // This service authorizes through JWT checks in AuthorizeRequestAspect, so keep the filter-level
+        // behaviour unchanged by making the old implicit default explicit.
+        // NOTE: apiPath is the swagger-ui path, so the first rule has only ever covered Swagger.
+        http.authorizeHttpRequests(requests -> requests
+                .requestMatchers(apiPath + "/**").permitAll()
+                .anyRequest().permitAll())
                 // This configures exception handling, specifically specifying that when a user tries to access a page
                 // they're not authorized to view, they're redirected to "/403" (typically an "Access Denied" page).
-                .exceptionHandling().accessDeniedPage("/403");
+                .exceptionHandling(handling -> handling.accessDeniedPage("/403"));
         // Enable CSRF Protection
         // This line configures the Cross-Site Request Forgery (CSRF) protection, using a Cookie-based CSRF token
         // repository. This means that CSRF tokens will be stored in cookies. The withHttpOnlyFalse() method makes
         // these cookies accessible to client-side scripting, which is typically necessary for applications that use
         // a JavaScript-based frontend.
-       /**
-        http
-                .csrf()
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                // Add the above Only for testing in Swagger
-                .and()
-                .addFilterAfter(new CsrfTokenResponseHeaderBindingFilter(), CsrfFilter.class);
-        */
+        /**
+         http
+                 .csrf()
+                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                 // Add the above Only for testing in Swagger
+                 .and()
+                 .addFilterAfter(new CsrfTokenResponseHeaderBindingFilter(), CsrfFilter.class);
+         */
         // Disabled for Local Testing
-        http.csrf().disable();
+        http.csrf(csrf -> csrf.disable());
         // X-Frame-Options is a security header that is intended to protect your website against "clickjacking" attacks.
         // Clickjacking is a malicious technique of tricking web users into revealing confidential information or taking
         // control of their interaction with the website, by loading your website in an iframe of another website and
         // then overlaying it with additional content.
-        http.headers().frameOptions().deny();
+        http.headers(headers -> headers.frameOptions(options -> options.deny()));
         // Only for Local Testing
         // http.headers().frameOptions().disable();
         String hostName = serviceConfig.getServerHost();
@@ -88,25 +93,25 @@ public class WebSecurityConfiguration extends WebSecurityConfigurerAdapter {
         // domains the browser should consider to be valid sources of executable scripts. In this case, scripts
         // (script-src) and objects (object-src) are only allowed from the same origin ('self') or from a subdomain of
         // the specified host name.
-        http.headers()
-                .contentSecurityPolicy(
-                        "default-src 'self'; "
-                        +"script-src 'self' *."+hostName+"; "
-                        +"object-src 'self' *."+hostName+"; "
-                        +"img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'");
+        http.headers(headers -> headers
+                .contentSecurityPolicy(policy -> policy
+                        .policyDirectives(
+                                "default-src 'self'; "
+                                        + "script-src 'self' *." + hostName + "; "
+                                        + "object-src 'self' *." + hostName + "; "
+                                        + "img-src 'self'; media-src 'self'; frame-src 'self'; font-src 'self'; connect-src 'self'")));
+        return http.build();
     }
 
     /**
      * The web.ignoring().antMatchers(...) part of the code tells Spring Security to ignore the specified patterns and
      * not apply security to requests matching those. This is useful for static resources like CSS files, JavaScript
      * files, and images, which don't need to be secured.
-     * @param web
-     * @throws Exception
+     * @return the customizer applied to the WebSecurity builder
      */
-    @Override
-    public void configure(WebSecurity web) throws Exception {
-        web.ignoring().antMatchers(
-                "/resources/**", "/static/**", "/css/**", "/js/**", "/images/**");
+    @Bean
+    public WebSecurityCustomizer webSecurityCustomizer() {
+        return web -> web.ignoring().requestMatchers("/resources/**", "/static/**", "/css/**", "/js/**", "/images/**");
     }
 
     /**

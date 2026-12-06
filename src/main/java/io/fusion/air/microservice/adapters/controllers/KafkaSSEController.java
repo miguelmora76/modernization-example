@@ -23,7 +23,6 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -51,7 +50,6 @@ public class KafkaSSEController extends AbstractController {
     private final ConsumerTopic1 consumerTopic1;
     private final ConsumerTopic2 consumerTopic2;
 
-    @Autowired
     public KafkaSSEController(ConsumerTopic1 consumer1, ConsumerTopic2 consumer2) {
         this.consumerTopic1 = consumer1;
         this.consumerTopic2 = consumer2;

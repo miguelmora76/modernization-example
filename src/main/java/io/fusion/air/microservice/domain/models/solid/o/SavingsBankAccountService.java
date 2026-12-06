@@ -17,7 +17,6 @@ package io.fusion.air.microservice.domain.models.solid.o;
 
 import io.fusion.air.microservice.domain.models.solid.s.BankDetailsNotificationService;
 import io.fusion.air.microservice.domain.models.solid.s.BankDetailsRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  * SOLID Examples

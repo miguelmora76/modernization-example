@@ -57,7 +57,6 @@ public class KafkaListenerController extends AbstractController {
 
     private final KafkaPartitionManager partitionManager;
 
-    @Autowired
     public KafkaListenerController(KafkaListenerEndpointRegistry _registry, KafkaPartitionManager _partitionManager) {
         this.registry = _registry;
         this.partitionManager = _partitionManager;

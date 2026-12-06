@@ -21,6 +21,7 @@ import io.fusion.air.microservice.domain.statemachine.reservation.ReservationEve
 import io.fusion.air.microservice.domain.statemachine.reservation.ReservationState;
 import org.slf4j.Logger;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.statemachine.guard.Guard;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +35,7 @@ import static org.slf4j.LoggerFactory.getLogger;
  * @version:
  * @date:
  */
+@Configuration
 @Service
 public class ReservationStateMachineGuards {
 

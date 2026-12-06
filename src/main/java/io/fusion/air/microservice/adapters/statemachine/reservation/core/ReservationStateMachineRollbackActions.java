@@ -21,6 +21,7 @@ import io.fusion.air.microservice.domain.statemachine.reservation.ReservationEve
 import io.fusion.air.microservice.domain.statemachine.reservation.ReservationState;
 // Spring
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Component;
@@ -42,6 +43,7 @@ import static org.slf4j.LoggerFactory.getLogger;
  */
 
 @Component
+@Configuration
 public class ReservationStateMachineRollbackActions {
 
     // Set Logger -> Lookup will automatically determine the class name.
@@ -76,7 +78,7 @@ public class ReservationStateMachineRollbackActions {
      * Checks if the Rental Rollback required or Not
      * @return
      */
-    @Bean(name = "Reservation-Flight-Rollback-Required")
+    @Bean(name = "Reservation-Rental-Rollback-Required")
     public Action<ReservationState, ReservationEvent> checkRentalRollbackRequired() {
         return context -> {
             logStateTransition(context, "Check Rental Rollback Required or Not");
@@ -100,7 +102,7 @@ public class ReservationStateMachineRollbackActions {
      * Checks if the Hotel Rollback required or Not
      * @return
      */
-    @Bean(name = "Reservation-Flight-Rollback-Required")
+    @Bean(name = "Reservation-Hotel-Rollback-Required")
     public Action<ReservationState, ReservationEvent> checkHotelRollbackRequired() {
         return context -> {
             logStateTransition(context, "Check Hotel Rollback Required or Not");

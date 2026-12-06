@@ -16,6 +16,7 @@
 package io.fusion.air.microservice.utils;
 
 import java.io.IOException;
+import java.io.Serial;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.SerializerProvider;
@@ -30,10 +31,11 @@ public class DateJsonSerializer<LocalDateTime> extends StdSerializer<LocalDateTi
 		super(t, dummy);
 	}
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -7035242849275956037L;
+    /**
+     * 
+     */
+    @Serial
+    private static final long serialVersionUID = -7035242849275956037L;
 
 	@Override
 	public void serialize(LocalDateTime value, 

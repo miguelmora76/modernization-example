@@ -25,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.lang.Nullable;
 import org.springframework.security.access.AccessDeniedException;
@@ -37,7 +38,17 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.sql.SQLException;
-import javax.persistence.*;
+import jakarta.persistence.EntityExistsException;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.persistence.LockTimeoutException;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.OptimisticLockException;
+import jakarta.persistence.PersistenceException;
+import jakarta.persistence.PessimisticLockException;
+import jakarta.persistence.QueryTimeoutException;
+import jakarta.persistence.RollbackException;
+import jakarta.persistence.TransactionRequiredException;
 
 import static java.lang.invoke.MethodHandles.lookup;
 import static org.slf4j.LoggerFactory.getLogger;
@@ -70,7 +81,7 @@ public class ExceptionHandlerAdvice extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(
                 Exception ex, @Nullable Object body,
-                HttpHeaders headers, HttpStatus status, WebRequest request) {
+                HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
             request.setAttribute("javax.servlet.error.exception", ex, 0);
         }
@@ -84,7 +95,7 @@ public class ExceptionHandlerAdvice extends ResponseEntityExceptionHandler {
      * @param _request
      * @return
      */
-    private ResponseEntity<Object> createErrorResponse(Exception _ex, HttpStatus _status, WebRequest _request) {
+    private ResponseEntity<Object> createErrorResponse(Exception _ex, HttpStatusCode _status, WebRequest _request) {
         return createErrorResponse(_ex, _ex.getMessage(), "599",null, _status, _request);
     }
 
@@ -97,7 +108,7 @@ public class ExceptionHandlerAdvice extends ResponseEntityExceptionHandler {
      * @return
      */
     private ResponseEntity<Object> createErrorResponse(Exception _ex, HttpHeaders _headers,
-                                                       HttpStatus _status, WebRequest _request) {
+                                                       HttpStatusCode _status, WebRequest _request) {
         return createErrorResponse(_ex, _ex.getMessage(), "599",_headers, _status, _request);
     }
 
@@ -147,12 +158,11 @@ public class ExceptionHandlerAdvice extends ResponseEntityExceptionHandler {
      * @return
      */
     private ResponseEntity<Object> createErrorResponse(Throwable _exception, String _message, String _errorCode,
-                                                       HttpHeaders _headers, HttpStatus _httpStatus, WebRequest _request) {
+                                                       HttpHeaders _headers, HttpStatusCode _httpStatus, WebRequest _request) {
 
         String errorPrefix = (serviceConfig != null) ? serviceConfig.getServiceAPIErrorPrefix() : "AK";
         String errorCode = errorPrefix+_errorCode;
-        if(_exception instanceof AbstractServiceException) {
-            AbstractServiceException ase = (AbstractServiceException)_exception;
+        if(_exception instanceof AbstractServiceException ase) {
             ase.setErrorCode(errorCode);
         }
         logException(errorCode,  _exception);

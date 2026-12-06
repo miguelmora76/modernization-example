@@ -19,7 +19,16 @@ import io.fusion.air.microservice.domain.entities.core.springdata.AbstractBaseEn
 import io.fusion.air.microservice.domain.statemachine.reservation.ReservationResult;
 import io.fusion.air.microservice.domain.statemachine.reservation.ReservationState;
 // Java & Persistence
-import javax.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import java.util.*;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
