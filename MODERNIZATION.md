@@ -16,6 +16,8 @@ so `git diff stage-1-java17 stage-2-boot3` shows exactly one hop.
 | 4 | `stage-4-cleanup` | follow-ups | 11 | `RestTemplate` → `RestClient`, forwarded-header properties, and defects from earlier stages found by running the real jar. |
 | 5 | `stage-5-deps` | dependency risks | 25 | Debezium 3.7.1, JJWT 0.13.0, Kafka `listGroups`; tests written against the old behaviour first. |
 | 6 | `stage-6-jwt-fix` | bug fix | 26 | `generateToken` now applies its subject/issuer arguments. |
+| 7 | `stage-7-statemachine` | remove library | 30 | spring-statemachine replaced by plain code (`OrderFlow`, `ReservationFlow`), proven against ~7,000 recorded state/event combinations. |
+| 8 | `stage-8-security` | security in the chain | 31 | JWT checks moved from an AOP aspect into the Spring Security filter chain; 176 recorded endpoint/token cases unchanged. |
 | 9 | `stage-9-debezium` | verification | 26 + 1 opt-in | Real Kafka Connect + Debezium + Postgres integration test. |
 
 Per-stage detail is in [`docs/`](docs/); the baseline facts are in [`baseline/README.md`](baseline/README.md).
