@@ -15,15 +15,16 @@
  */
 package io.fusion.air.microservice.adapters.events.streams;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import io.fusion.air.microservice.domain.exceptions.DataNotFoundException;
 import org.apache.kafka.streams.KeyValue;
 import org.apache.kafka.streams.StoreQueryParameters;
 import org.apache.kafka.streams.state.KeyValueIterator;
 import org.apache.kafka.streams.state.QueryableStoreTypes;
 import org.apache.kafka.streams.state.ReadOnlyKeyValueStore;
+import tools.jackson.core.JacksonException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.config.StreamsBuilderFactoryBean;
 import org.springframework.stereotype.Service;
@@ -49,9 +50,9 @@ public class ProductGTQueryService {
      * Query The GlobalKTable for UUID and return the Latest Product Info
      * @param uuid
      * @return
-     * @throws JsonProcessingException
+     * @throws JacksonException
      */
-    public JsonNode queryByUUID(String uuid) throws JsonProcessingException {
+    public JsonNode queryByUUID(String uuid) {
         String storeName = "products-store";
 
         // Query the store
@@ -73,9 +74,9 @@ public class ProductGTQueryService {
      * WARNING: Querying ALL DATA is ONLY FOR DEMO PURPOSE
      * NOT TO BE USED In PRODUCTION SCENARIOS.
      * @return
-     * @throws JsonProcessingException
+     * @throws JacksonException
      */
-    public List<JsonNode> queryAllRecords() throws JsonProcessingException {
+    public List<JsonNode> queryAllRecords() {
         String storeName = "products-store";
         List<JsonNode> allProducts = new ArrayList<>();
 

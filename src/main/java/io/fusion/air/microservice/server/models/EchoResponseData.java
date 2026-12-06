@@ -18,7 +18,7 @@ package io.fusion.air.microservice.server.models;
 
 import java.time.LocalDateTime;
 
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 import io.fusion.air.microservice.utils.DateJsonSerializer;
 

@@ -161,7 +161,7 @@ public class HeaderManager {
         Enumeration<String> hNames = request.getHeaderNames();
         while(hNames.hasMoreElements()) {
             String name = hNames.nextElement();
-            headers.addIfAbsent(name, request.getHeader(name));
+            addIfAbsent(headers, name, request.getHeader(name));
             System.out.println(name + " = " + request.getHeader(name));
         }
         return headers;
@@ -179,17 +179,27 @@ public class HeaderManager {
         if(request != null) {
             String token = request.getHeader(HttpHeaders.AUTHORIZATION);
             if (token != null) {
-                headers.addIfAbsent(HttpHeaders.AUTHORIZATION, token);
+                addIfAbsent(headers, HttpHeaders.AUTHORIZATION, token);
             }
             String refresh = request.getHeader(AuthorizeRequestAspect.REFRESH_TOKEN);
             if (refresh != null) {
-                headers.addIfAbsent(AuthorizeRequestAspect.REFRESH_TOKEN, refresh);
+                addIfAbsent(headers, AuthorizeRequestAspect.REFRESH_TOKEN, refresh);
             }
             String txToken = request.getHeader("TX-TOKEN");
             if (txToken != null) {
-                headers.addIfAbsent("TX-TOKEN", txToken);
+                addIfAbsent(headers, "TX-TOKEN", txToken);
             }
         }
         return headers;
+    }
+
+    /**
+     * Spring Framework 7: HttpHeaders no longer implements MultiValueMap, so addIfAbsent() is gone.
+     * Same semantics: add the value only when the header has no value yet.
+     */
+    private static void addIfAbsent(HttpHeaders headers, String name, String value) {
+        if (!headers.containsHeader(name)) {
+            headers.add(name, value);
+        }
     }
 }

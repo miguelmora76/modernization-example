@@ -15,8 +15,9 @@
  */
 package io.fusion.air.microservice.server.controllers;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+
 import io.fusion.air.microservice.adapters.security.AuthorizationRequired;
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
 import io.fusion.air.microservice.server.config.ServiceConfiguration;
@@ -112,9 +113,9 @@ public class ConfigController extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> getConfigMap(HttpServletRequest request) throws Exception {
 		StandardResponse stdResponse = createSuccessResponse("Config is Ready!");
-		ObjectMapper om = new ObjectMapper()
-				.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-				.findAndRegisterModules();
+		ObjectMapper om = JsonMapper.builder()
+                .findAndAddModules()
+                .build();
 		String json = serviceConfig.toJSONString();
 		log.debug(name()+"|Request to Get ServiceConfiguration .1. "+json);
 		stdResponse.setPayload(serviceConfig.getConfigMap());

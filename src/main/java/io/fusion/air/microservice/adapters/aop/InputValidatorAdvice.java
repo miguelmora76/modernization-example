@@ -107,7 +107,7 @@ public class InputValidatorAdvice extends ResponseEntityExceptionHandler {
         StandardResponse stdResponse = Utils.createErrorResponse(
                 errors, errorPrefix, "461", HttpStatus.BAD_REQUEST, "Input Errors: Constraint Violations");
         logTime(startTime, status);
-        return new ResponseEntity<>(stdResponse, null, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(stdResponse, HttpStatus.BAD_REQUEST);
     }
 
     /**

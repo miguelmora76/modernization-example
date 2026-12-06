@@ -15,9 +15,9 @@
  */
 package io.fusion.air.microservice.adapters.events.streams;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import io.fusion.air.microservice.domain.exceptions.StreamException;
 import io.fusion.air.microservice.server.config.KafkaStreamsConfig;
 import org.apache.kafka.common.serialization.Serde;
@@ -59,7 +59,7 @@ public class ProductGlobalTableProcessor {
                 Consumed.with(Serdes.String(), jsonNodeSerde));
         KStream<String, String> rekeyedStream = inputStream.map((key, value) -> {
             System.out.println("GT>> reKey >> "+value);
-            String newKey = value.get("uuid").asText();  // Assuming the message key format you provided
+            String newKey = value.get("uuid").asString();  // Assuming the message key format you provided
             return new KeyValue<>(newKey, value.toString());
         });
         KTable<String, String> kTable = rekeyedStream.groupByKey().aggregate(

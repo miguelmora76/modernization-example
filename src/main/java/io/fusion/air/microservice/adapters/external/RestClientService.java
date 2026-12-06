@@ -24,16 +24,22 @@ import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import org.slf4j.Logger;
+
+import tools.jackson.databind.cfg.DateTimeFeature;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.ObjectMapper;
+import org.apache.hc.client5.http.config.ConnectionConfig;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
+import org.apache.hc.core5.util.Timeout;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  *
@@ -64,8 +70,8 @@ public class RestClientService  extends RestTemplate {
      */
     public List<HttpMessageConverter<?>> getDataConverters1() {
         List<HttpMessageConverter<?>> messageConverters = new ArrayList<>();
-        MappingJackson2HttpMessageConverter converter =
-                new MappingJackson2HttpMessageConverter(getObjectMapper());
+        JacksonJsonHttpMessageConverter converter =
+                new JacksonJsonHttpMessageConverter(getObjectMapper());
         converter.setSupportedMediaTypes(
                 Collections.singletonList(MediaType.ALL));
         messageConverters.add(converter);
@@ -78,7 +84,7 @@ public class RestClientService  extends RestTemplate {
      */
     public List<HttpMessageConverter<?>> getDataConverters2() {
         return asList(
-                new MappingJackson2HttpMessageConverter(
+                new JacksonJsonHttpMessageConverter(
                         getObjectMapper())
         );
     }
@@ -87,10 +93,11 @@ public class RestClientService  extends RestTemplate {
      * Return Object Mapper
      * @return
      */
-    public ObjectMapper getObjectMapper() {
-        return new ObjectMapper()
-                .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, true)
-                .findAndRegisterModules();
+    public JsonMapper getObjectMapper() {
+        return JsonMapper.builder()
+                .configure(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS, true)
+                .findAndAddModules()
+                .build();
     }
 
     /**
@@ -101,14 +108,18 @@ public class RestClientService  extends RestTemplate {
      */
     public HttpComponentsClientHttpRequestFactory getHttpFactory() {
         log.debug("Initialized RestClientService.... setRequestFactory()... 2");
+        // Spring Framework 7 removed setConnectTimeout()/setReadTimeout() on the request factory:
+        // timeouts are configured on the Apache HttpClient connection manager instead.
+        ConnectionConfig connectionConfig = ConnectionConfig.custom()
+                .setConnectTimeout(Timeout.ofMilliseconds(10000))
+                .setSocketTimeout(Timeout.ofMilliseconds(10000))
+                .build();
+        PoolingHttpClientConnectionManager connectionManager = PoolingHttpClientConnectionManagerBuilder.create()
+                .setDefaultConnectionConfig(connectionConfig)
+                .build();
         HttpComponentsClientHttpRequestFactory factory
-                = new HttpComponentsClientHttpRequestFactory();
+                = new HttpComponentsClientHttpRequestFactory(HttpClients.custom().setConnectionManager(connectionManager).build());
         log.debug("Initialized RestClientService.... setRequestFactory()... 3");
-        /* TODO: `setConnectTimeout` was removed in Spring Framework 7.0. Set `ConnectionConfig.Builder.setConnectTimeout(Timeout)` on the connection manager when building the HttpClient; see https://hc.apache.org/httpcomponents-client-5.6.x/migration-guide/migration-to-classic.html and https://github.com/spring-projects/spring-framework/issues/35748 */
-        factory.setConnectTimeout(10000);
-        // Manual migration to `SocketConfig.Builder.setSoTimeout(Timeout)` necessary; see: https://docs.spring.io/spring-framework/docs/6.0.0/javadoc-api/org/springframework/http/client/HttpComponentsClientHttpRequestFactory.html#setReadTimeout(int)
-        factory.setReadTimeout(10000);
-        log.debug("Initialized RestClientService.... setRequestFactory()... 4");
         return factory;
     }
 }

@@ -15,7 +15,7 @@
  */
 package io.fusion.air.microservice.adapters.controllers;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import io.fusion.air.microservice.adapters.events.core.KafkaStreamProcessManager;
 import io.fusion.air.microservice.adapters.events.streams.ProductGTQueryService;
 import io.fusion.air.microservice.domain.models.core.StandardResponse;

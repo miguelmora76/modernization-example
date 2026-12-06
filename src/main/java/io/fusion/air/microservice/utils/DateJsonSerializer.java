@@ -15,12 +15,12 @@
  */
 package io.fusion.air.microservice.utils;
 
-import java.io.IOException;
 import java.io.Serial;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+import tools.jackson.core.JsonGenerator;
+
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ser.std.StdSerializer;
 
 public class DateJsonSerializer<LocalDateTime> extends StdSerializer<LocalDateTime>{
 
@@ -40,7 +40,7 @@ public class DateJsonSerializer<LocalDateTime> extends StdSerializer<LocalDateTi
 	@Override
 	public void serialize(LocalDateTime value, 
 			JsonGenerator gen, 
-			SerializerProvider provider) throws IOException {
+			SerializationContext provider) {
 		gen.writeString(value.toString());		
 	}
 

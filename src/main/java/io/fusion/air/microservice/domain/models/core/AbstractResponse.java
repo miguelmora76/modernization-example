@@ -17,7 +17,7 @@ package io.fusion.air.microservice.domain.models.core;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 import io.fusion.air.microservice.utils.DateJsonSerializer;
 
 import java.io.Serializable;

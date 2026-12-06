@@ -18,8 +18,9 @@ package io.fusion.air.microservice.adapters.events.streams;
 import org.apache.kafka.common.serialization.Deserializer;
 import org.apache.kafka.common.serialization.Serializer;
 import org.apache.kafka.common.serialization.Serde;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
 
@@ -44,7 +45,7 @@ public class JsonNodeSerde implements Serde<JsonNode> {
     }
 
     public static class JsonSerializer implements Serializer<JsonNode> {
-        private final ObjectMapper objectMapper = new ObjectMapper();
+        private final ObjectMapper objectMapper = new JsonMapper();
 
         @Override
         public void configure(Map<String, ?> configs, boolean isKey) {
@@ -65,7 +66,7 @@ public class JsonNodeSerde implements Serde<JsonNode> {
     }
 
     public static class JsonDeserializer implements Deserializer<JsonNode> {
-        private final ObjectMapper objectMapper = new ObjectMapper();
+        private final ObjectMapper objectMapper = new JsonMapper();
 
         @Override
         public void configure(Map<String, ?> configs, boolean isKey) {

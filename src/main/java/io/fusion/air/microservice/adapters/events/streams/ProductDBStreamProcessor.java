@@ -15,9 +15,10 @@
  */
 package io.fusion.air.microservice.adapters.events.streams;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-// Custom
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+
 import io.fusion.air.microservice.domain.exceptions.StreamException;
 import io.fusion.air.microservice.server.config.KafkaStreamsConfig;
 // Apache Kafka
@@ -49,7 +50,7 @@ public class ProductDBStreamProcessor {
     @Autowired
     private KafkaStreamsConfig kafkaStreamsConfig;
 
-    private static final ObjectMapper objectMapper = new ObjectMapper();
+    private static final ObjectMapper objectMapper = new JsonMapper();
 
     @ConditionalOnProperty(
             name = "spring.kafka.streams.auto-startup",

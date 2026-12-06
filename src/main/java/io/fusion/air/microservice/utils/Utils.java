@@ -24,9 +24,9 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Stream;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -36,6 +36,7 @@ import org.slf4j.MDC;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
+import tools.jackson.core.JacksonException;
 
 /**
  * 
@@ -258,21 +259,19 @@ public final class Utils {
 			return "";
 		}
 		try {
-			return new ObjectMapper()
-					.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-					.findAndRegisterModules()
+			return JsonMapper.builder()
+                    .findAndAddModules()
+                    .build()
 					.writeValueAsString(_object);
-		} catch (JsonProcessingException e) {
+		} catch (JacksonException e) {
 			e.printStackTrace();
 		}
 		return "";
 	}
 
-	private static final ObjectMapper objectMapper = new ObjectMapper();
+	private static final ObjectMapper objectMapper = new JsonMapper();
 
 	static {
-		// Configure objectMapper for your needs
-		objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 	}
 
 	/**
@@ -285,7 +284,7 @@ public final class Utils {
 	public static <T> T fromJsonToObject(String jsonString, Class<T> targetClass) {
 		try {
 			return objectMapper.readValue(jsonString, targetClass);
-		} catch (JsonProcessingException e) {
+		} catch (JacksonException e) {
 			throw new RuntimeException("Failed to convert JSON string to object: " + e.getMessage(), e);
 		}
 	}
@@ -428,7 +427,7 @@ public final class Utils {
 		sb.append("curl -X '").append(httpVerb).append("' ").append("");
 		sb.append(" '").append(url).append("' ").append("");
 		if(headers != null) {
-			for (String key : headers.keySet()) {
+			for (String key : headers.headerNames()) {
 				List<String> val = headers.get(key);
 				if (val != null && val.size() > 0) {
 					sb.append(" -H ").append("'").append(key).append(": ");
