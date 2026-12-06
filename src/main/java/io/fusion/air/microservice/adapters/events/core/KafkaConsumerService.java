@@ -59,7 +59,8 @@ public class KafkaConsumerService {
         try (AdminClient admin = AdminClient.create(kafkaAdmin.getConfigurationProperties())) {
 
             // Get list of all consumer groups
-            List<ConsumerGroupListing> groupListings = admin.listConsumerGroups(new ListConsumerGroupsOptions())
+            // listConsumerGroups()/ConsumerGroupListing are deprecated for removal in Kafka 4.x; listGroups() replaces them
+            List<GroupListing> groupListings = admin.listGroups(ListGroupsOptions.forConsumerGroups())
                     .all().get().stream()
                     .collect(Collectors.toList());
 
@@ -75,7 +76,7 @@ public class KafkaConsumerService {
                             throw new RuntimeException("Failed to get offsets from consumer group = ", e);
                         }
                     })
-                    .map(ConsumerGroupListing::groupId)
+                    .map(GroupListing::groupId)
                     .collect(Collectors.toList());
 
             return groupsConsumingTopic;
