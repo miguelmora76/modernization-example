@@ -1,0 +1,170 @@
+user:/service/home | no-headers -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/service/home | authorization-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/service/home | garbage-bearer -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/service/home | expired -> HTTP 403 code=13415 msg=Access Denied: JWT Token has expired Error:
+user:/service/home | wrong-issuer -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/service/home | auth-only-no-tx -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+user:/service/home | user-valid -> HTTP 200 code= msg=
+user:/service/home | admin-valid -> HTTP 200 code= msg=
+user:/service/home | other-role-valid -> HTTP 200 code= msg=
+user:/service/home | refresh-type-in-authorization -> HTTP 400 code=13413 msg=Invalid Auth Token! (refresh)  For jane.doe
+user:/service/home | no-type-claim -> HTTP 400 code=13413 msg=Invalid Token Type from Claims! jane.doe
+user:/service/home | refresh-header-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/service/home | refresh-header-auth-type -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/service/home | tx-wrong-type -> HTTP 400 code=13413 msg=Invalid TX Token Type (auth) ! jane.doe
+user:/service/home | tx-other-subject -> HTTP 400 code=13413 msg=TX-Token: Unauthorized Access: Token Validation Failed!
+user:/service/home | tx-not-bearer -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+user:/service/home | public-with-garbage-authorization -> HTTP 403 code=13417 msg=Access Denied: Error:
+admin:/config/env | no-headers -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/config/env | authorization-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/config/env | garbage-bearer -> HTTP 403 code=13417 msg=Access Denied: Error:
+admin:/config/env | expired -> HTTP 403 code=13415 msg=Access Denied: JWT Token has expired Error:
+admin:/config/env | wrong-issuer -> HTTP 403 code=13417 msg=Access Denied: Error:
+admin:/config/env | auth-only-no-tx -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/config/env | user-valid -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/config/env | admin-valid -> HTTP 200 code= msg=
+admin:/config/env | other-role-valid -> HTTP 200 code= msg=
+admin:/config/env | refresh-type-in-authorization -> HTTP 400 code=13413 msg=Invalid Auth Token! (refresh)  For jane.doe
+admin:/config/env | no-type-claim -> HTTP 400 code=13413 msg=Invalid Token Type from Claims! jane.doe
+admin:/config/env | refresh-header-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/config/env | refresh-header-auth-type -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/config/env | tx-wrong-type -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/config/env | tx-other-subject -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/config/env | tx-not-bearer -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/config/env | public-with-garbage-authorization -> HTTP 403 code=13417 msg=Access Denied: Error:
+admin:/service/restart | no-headers -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/service/restart | authorization-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/service/restart | garbage-bearer -> HTTP 403 code=13417 msg=Access Denied: Error:
+admin:/service/restart | expired -> HTTP 403 code=13415 msg=Access Denied: JWT Token has expired Error:
+admin:/service/restart | wrong-issuer -> HTTP 403 code=13417 msg=Access Denied: Error:
+admin:/service/restart | auth-only-no-tx -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/service/restart | user-valid -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/service/restart | admin-valid -> HTTP 200 code= msg=
+admin:/service/restart | other-role-valid -> HTTP 200 code= msg=
+admin:/service/restart | refresh-type-in-authorization -> HTTP 400 code=13413 msg=Invalid Auth Token! (refresh)  For jane.doe
+admin:/service/restart | no-type-claim -> HTTP 400 code=13413 msg=Invalid Token Type from Claims! jane.doe
+admin:/service/restart | refresh-header-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/service/restart | refresh-header-auth-type -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+admin:/service/restart | tx-wrong-type -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/service/restart | tx-other-subject -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/service/restart | tx-not-bearer -> HTTP 400 code=13413 msg=Invalid User Role!
+admin:/service/restart | public-with-garbage-authorization -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/config/log | no-headers -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/config/log | authorization-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/config/log | garbage-bearer -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/config/log | expired -> HTTP 403 code=13415 msg=Access Denied: JWT Token has expired Error:
+user:/config/log | wrong-issuer -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/config/log | auth-only-no-tx -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+user:/config/log | user-valid -> HTTP 200 code= msg=
+user:/config/log | admin-valid -> HTTP 200 code= msg=
+user:/config/log | other-role-valid -> HTTP 200 code= msg=
+user:/config/log | refresh-type-in-authorization -> HTTP 400 code=13413 msg=Invalid Auth Token! (refresh)  For jane.doe
+user:/config/log | no-type-claim -> HTTP 400 code=13413 msg=Invalid Token Type from Claims! jane.doe
+user:/config/log | refresh-header-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/config/log | refresh-header-auth-type -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/config/log | tx-wrong-type -> HTTP 400 code=13413 msg=Invalid TX Token Type (auth) ! jane.doe
+user:/config/log | tx-other-subject -> HTTP 400 code=13413 msg=TX-Token: Unauthorized Access: Token Validation Failed!
+user:/config/log | tx-not-bearer -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+user:/config/log | public-with-garbage-authorization -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/tokens/publickey | no-headers -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/tokens/publickey | authorization-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/tokens/publickey | garbage-bearer -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/tokens/publickey | expired -> HTTP 403 code=13415 msg=Access Denied: JWT Token has expired Error:
+user:/tokens/publickey | wrong-issuer -> HTTP 403 code=13417 msg=Access Denied: Error:
+user:/tokens/publickey | auth-only-no-tx -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+user:/tokens/publickey | user-valid -> HTTP 200 code= msg=
+user:/tokens/publickey | admin-valid -> HTTP 200 code= msg=
+user:/tokens/publickey | other-role-valid -> HTTP 200 code= msg=
+user:/tokens/publickey | refresh-type-in-authorization -> HTTP 400 code=13413 msg=Invalid Auth Token! (refresh)  For jane.doe
+user:/tokens/publickey | no-type-claim -> HTTP 400 code=13413 msg=Invalid Token Type from Claims! jane.doe
+user:/tokens/publickey | refresh-header-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/tokens/publickey | refresh-header-auth-type -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+user:/tokens/publickey | tx-wrong-type -> HTTP 400 code=13413 msg=Invalid TX Token Type (auth) ! jane.doe
+user:/tokens/publickey | tx-other-subject -> HTTP 400 code=13413 msg=TX-Token: Unauthorized Access: Token Validation Failed!
+user:/tokens/publickey | tx-not-bearer -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+user:/tokens/publickey | public-with-garbage-authorization -> HTTP 403 code=13417 msg=Access Denied: Error:
+refresh:/tokens/refresh | no-headers -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | authorization-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | garbage-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | expired -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | wrong-issuer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | auth-only-no-tx -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | user-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | admin-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | other-role-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | refresh-type-in-authorization -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | no-type-claim -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | refresh-header-valid -> HTTP 200 code= msg=
+refresh:/tokens/refresh | refresh-header-auth-type -> HTTP 400 code=13413 msg=Invalid Refresh Token! jane.doe
+refresh:/tokens/refresh | tx-wrong-type -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | tx-other-subject -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | tx-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+refresh:/tokens/refresh | public-with-garbage-authorization -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+payment:/payment/status/1 | no-headers -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+payment:/payment/status/1 | authorization-not-bearer -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+payment:/payment/status/1 | garbage-bearer -> HTTP 403 code=13417 msg=Access Denied: Error:
+payment:/payment/status/1 | expired -> HTTP 403 code=13415 msg=Access Denied: JWT Token has expired Error:
+payment:/payment/status/1 | wrong-issuer -> HTTP 403 code=13417 msg=Access Denied: Error:
+payment:/payment/status/1 | auth-only-no-tx -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+payment:/payment/status/1 | user-valid -> HTTP 200 code= msg=
+payment:/payment/status/1 | admin-valid -> HTTP 200 code= msg=
+payment:/payment/status/1 | other-role-valid -> HTTP 200 code= msg=
+payment:/payment/status/1 | refresh-type-in-authorization -> HTTP 400 code=13413 msg=Invalid Auth Token! (refresh)  For jane.doe
+payment:/payment/status/1 | no-type-claim -> HTTP 400 code=13413 msg=Invalid Token Type from Claims! jane.doe
+payment:/payment/status/1 | refresh-header-valid -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+payment:/payment/status/1 | refresh-header-auth-type -> HTTP 403 code=13414 msg=Access Denied: Unable to extract token from Header!
+payment:/payment/status/1 | tx-wrong-type -> HTTP 400 code=13413 msg=Invalid TX Token Type (auth) ! jane.doe
+payment:/payment/status/1 | tx-other-subject -> HTTP 400 code=13413 msg=TX-Token: Unauthorized Access: Token Validation Failed!
+payment:/payment/status/1 | tx-not-bearer -> HTTP 403 code=13414 msg=TX-Token: Access Denied: Unable to extract TX-Token from Header! jane.doe
+payment:/payment/status/1 | public-with-garbage-authorization -> HTTP 403 code=13417 msg=Access Denied: Error:
+public:/config/map | no-headers -> HTTP 200 code= msg=
+public:/config/map | authorization-not-bearer -> HTTP 200 code= msg=
+public:/config/map | garbage-bearer -> HTTP 200 code= msg=
+public:/config/map | expired -> HTTP 200 code= msg=
+public:/config/map | wrong-issuer -> HTTP 200 code= msg=
+public:/config/map | auth-only-no-tx -> HTTP 200 code= msg=
+public:/config/map | user-valid -> HTTP 200 code= msg=
+public:/config/map | admin-valid -> HTTP 200 code= msg=
+public:/config/map | other-role-valid -> HTTP 200 code= msg=
+public:/config/map | refresh-type-in-authorization -> HTTP 200 code= msg=
+public:/config/map | no-type-claim -> HTTP 200 code= msg=
+public:/config/map | refresh-header-valid -> HTTP 200 code= msg=
+public:/config/map | refresh-header-auth-type -> HTTP 200 code= msg=
+public:/config/map | tx-wrong-type -> HTTP 200 code= msg=
+public:/config/map | tx-other-subject -> HTTP 200 code= msg=
+public:/config/map | tx-not-bearer -> HTTP 200 code= msg=
+public:/config/map | public-with-garbage-authorization -> HTTP 200 code= msg=
+public:/service/live | no-headers -> HTTP 200 code= msg=
+public:/service/live | authorization-not-bearer -> HTTP 200 code= msg=
+public:/service/live | garbage-bearer -> HTTP 200 code= msg=
+public:/service/live | expired -> HTTP 200 code= msg=
+public:/service/live | wrong-issuer -> HTTP 200 code= msg=
+public:/service/live | auth-only-no-tx -> HTTP 200 code= msg=
+public:/service/live | user-valid -> HTTP 200 code= msg=
+public:/service/live | admin-valid -> HTTP 200 code= msg=
+public:/service/live | other-role-valid -> HTTP 200 code= msg=
+public:/service/live | refresh-type-in-authorization -> HTTP 200 code= msg=
+public:/service/live | no-type-claim -> HTTP 200 code= msg=
+public:/service/live | refresh-header-valid -> HTTP 200 code= msg=
+public:/service/live | refresh-header-auth-type -> HTTP 200 code= msg=
+public:/service/live | tx-wrong-type -> HTTP 200 code= msg=
+public:/service/live | tx-other-subject -> HTTP 200 code= msg=
+public:/service/live | tx-not-bearer -> HTTP 200 code= msg=
+public:/service/live | public-with-garbage-authorization -> HTTP 200 code= msg=
+public:/order/all | no-headers -> HTTP 200 code= msg=
+public:/order/all | authorization-not-bearer -> HTTP 200 code= msg=
+public:/order/all | garbage-bearer -> HTTP 200 code= msg=
+public:/order/all | expired -> HTTP 200 code= msg=
+public:/order/all | wrong-issuer -> HTTP 200 code= msg=
+public:/order/all | auth-only-no-tx -> HTTP 200 code= msg=
+public:/order/all | user-valid -> HTTP 200 code= msg=
+public:/order/all | admin-valid -> HTTP 200 code= msg=
+public:/order/all | other-role-valid -> HTTP 200 code= msg=
+public:/order/all | refresh-type-in-authorization -> HTTP 200 code= msg=
+public:/order/all | no-type-claim -> HTTP 200 code= msg=
+public:/order/all | refresh-header-valid -> HTTP 200 code= msg=
+public:/order/all | refresh-header-auth-type -> HTTP 200 code= msg=
+public:/order/all | tx-wrong-type -> HTTP 200 code= msg=
+public:/order/all | tx-other-subject -> HTTP 200 code= msg=
+public:/order/all | tx-not-bearer -> HTTP 200 code= msg=
+public:/order/all | public-with-garbage-authorization -> HTTP 200 code= msg=
