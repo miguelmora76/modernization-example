@@ -55,11 +55,19 @@ public class CPU {
 	 */
 	private static void loadMethods() {
 		// System.out.println("Initializing CPU..");
-		for (Method method : osMXBean.getClass().getDeclaredMethods()) {
+		// Reflect over the public, exported com.sun.management interface rather than the JDK-internal
+		// implementation class: Java 17+ strongly encapsulates internals, so setAccessible(true) on
+		// them fails (and silently dropped every metric).
+		// UnixOperatingSystemMXBean (file descriptor counts) extends the base interface; include its methods too.
+		java.util.List<Method> candidates = new java.util.ArrayList<>(
+				java.util.Arrays.asList(com.sun.management.OperatingSystemMXBean.class.getMethods()));
+		if (osMXBean instanceof com.sun.management.UnixOperatingSystemMXBean) {
+			candidates.addAll(java.util.Arrays.asList(com.sun.management.UnixOperatingSystemMXBean.class.getMethods()));
+		}
+		for (Method method : candidates) {
 			try {
-				// System.out.println("CPU.loadMethods() => Loading methods... "+method.getName()+"()");
-				method.setAccessible(true);
-				if (method.getName().startsWith("get") && Modifier.isPublic(method.getModifiers())) {
+				if (method.getName().startsWith("get") && method.getParameterCount() == 0
+						&& Modifier.isPublic(method.getModifiers())) {
 					methodsMap.put(method.getName(), method);
 				}
 			} catch (Exception ex) {
@@ -86,7 +94,7 @@ public class CPU {
 			log.info("OS MXBean "+_osMXBean+"() Invalid!");
 			return "";
 		}
-		Object value = new Long("0");
+		Object value = Long.valueOf(0L);
 		Method method = methodsMap.get(_methodName);
 		if(method != null) {
 			try {
