@@ -21,6 +21,6 @@
 11 green on JDK 25 (was 8): added `RestClientServiceTest` (GET/POST via `MockRestServiceServer`) and a test that the `ForwardedHeaderFilter` is registered.
 
 ## Not done / still open
-- `KafkaConnectSetup` has no test (it builds its own client); verified only by compiling. Debezium itself still untested.
+- `KafkaConnectSetup` now has `KafkaConnectSetupTest` (4 tests against an in-JVM HTTP server standing in for Kafka Connect). That checks the RestClient calls and JSON payload only; Debezium itself is still untested against a real connector.
 - Kafka `listConsumerGroups`/`ConsumerGroupListing` deprecation (4 warnings).
 - spring-statemachine has no Spring 7 release; Debezium 2.3.0 and JJWT 0.11.5 are old.
