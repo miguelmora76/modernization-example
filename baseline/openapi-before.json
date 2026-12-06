@@ -1,0 +1,4262 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "MS-Cache Service",
+    "description" : "<b>MS-Cache Service </b><br>Build No:<b> 119</b>, Build Date:<b> Thu May 2 13:22:12 IST 2024</b> ",
+    "license" : {
+      "name" : "License: Apache 2 License",
+      "url" : "http://www.arafkarsh.com/"
+    },
+    "version" : "0.5.10"
+  },
+  "externalDocs" : {
+    "description" : "MS-Cache Service Source Code",
+    "url" : "https://github.com/arafkarsh/ms-springboot-272-java-8"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:9090",
+    "description" : "Development Server"
+  }, {
+    "url" : "https://uat.orgname.com",
+    "description" : "UAT Server"
+  }, {
+    "url" : "https://prod.orgname.com",
+    "description" : "Production Server"
+  } ],
+  "tags" : [ {
+    "name" : "Cart API",
+    "description" : "To Manage (Add/Update/Delete/Search) Cart.(io.f.a.m.adapters.controllers.CartControllerImpl)"
+  }, {
+    "name" : "Pagination Example: Country API",
+    "description" : "To Manage (Add/Update/Delete/Search) Country.(io.f.a.m.adapters.controllers.CountrytControllerImpl)"
+  }, {
+    "name" : "Kafka CDC Controller",
+    "description" : "Connect DB & Stream data to Topics (io.f.a.m.adapters.controllers.KafkaCDCController)"
+  }, {
+    "name" : "System - Echo",
+    "description" : "Echo Tests (Get/Post) Request Scope, Session Scope, App Scope... "
+  }, {
+    "name" : "System - Tokens",
+    "description" : "Token (Auth Token, Refresh Tokens"
+  }, {
+    "name" : "System - Resources",
+    "description" : "Static Files / Images / Videos etc"
+  }, {
+    "name" : "Kafka Listener Controller",
+    "description" : "To Manage Partitions & Start/Stop Listeners (io.f.a.m.adapters.controllers.KafkaListenerController)"
+  }, {
+    "name" : "Secured Payments API",
+    "description" : "To Manage (Process/Status) Payments. (io.f.a.m.adapters.controllers.secured.PaymentControllerImpl)"
+  }, {
+    "name" : "Product API",
+    "description" : "To Manage (Add/Update/Delete/Search) Products.(io.f.a.m.adapters.controllers.ProductControllerImpl)"
+  }, {
+    "name" : "Order Process API",
+    "description" : "To Manage (Credits/Payments/Package/Shipment/Delivery/Cancellation) of Order."
+  }, {
+    "name" : "State Machine Example: Reservation API",
+    "description" : "To Manage Hotel/Rental/Flight booking."
+  }, {
+    "name" : "Kafka Streams Controller",
+    "description" : "Stream Processing (io.f.a.m.adapters.controllers.KafkaStreamsController)"
+  }, {
+    "name" : "Kafka Producer Controller",
+    "description" : "To Send Messages to Topics (io.f.a.m.adapters.controllers.KafkaProducerController)"
+  }, {
+    "name" : "Actuator",
+    "description" : "Monitor and interact",
+    "externalDocs" : {
+      "description" : "Spring Boot Actuator Web API Documentation",
+      "url" : "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/"
+    }
+  }, {
+    "name" : "Order API",
+    "description" : "To Manage (Add/Update/Delete/Search) Order.(io.f.a.m.a.controllers.OrderControllerImpl)"
+  }, {
+    "name" : "System - Health",
+    "description" : "Health (Liveness, Readiness, ReStart.. etc)"
+  }, {
+    "name" : "System - Config",
+    "description" : "Config (Environment, Secrets, StandardConfig.. etc)"
+  }, {
+    "name" : "Kafka SSE Controller",
+    "description" : "To Stream Events from topics. (io.f.a.m.adapters.controllers.KafkaSSEController)"
+  } ],
+  "paths" : {
+    "/ms-cache/api/v1/product/update/price" : {
+      "put" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Update the Product Price",
+        "operationId" : "updatePrice",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProductEntity"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "400" : {
+            "description" : "Unable to Update the Product Price"
+          },
+          "200" : {
+            "description" : "Product Price Updated",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/update/details" : {
+      "put" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Update the Product Details",
+        "operationId" : "updateProductDetails",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProductEntity"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "400" : {
+            "description" : "Unable to Update the Product Details"
+          },
+          "200" : {
+            "description" : "Product Details Updated",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/update/" : {
+      "put" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Update the Product",
+        "operationId" : "updateProduct",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProductEntity"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Product Updated",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Update the Product"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/deactivate/{productId}" : {
+      "put" : {
+        "tags" : [ "Product API" ],
+        "summary" : "De-Activate Product",
+        "operationId" : "deActivateProduct",
+        "parameters" : [ {
+          "name" : "productId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product De-Activated",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to De-Activate the Product"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/activate/{productId}" : {
+      "put" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Activate Product",
+        "operationId" : "activateProduct",
+        "parameters" : [ {
+          "name" : "productId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Unable to Activate the Product"
+          },
+          "200" : {
+            "description" : "Product Activated",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/payment/update/{referenceNo}" : {
+      "put" : {
+        "tags" : [ "Secured Payments API" ],
+        "summary" : "Update Payment",
+        "operationId" : "updatePayment",
+        "parameters" : [ {
+          "name" : "referenceNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Update the Payment",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to Update the Payment"
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/kafka/topic/{topicName}/partitions/{partitionNumber}" : {
+      "put" : {
+        "tags" : [ "Kafka Listener Controller" ],
+        "summary" : "Update the Partitions for a Kafka Topic",
+        "operationId" : "updatePartitions",
+        "parameters" : [ {
+          "name" : "topicName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "partitionNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Kafka Listener for Topic 1 stopped!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Kafka Listener for Topic 1 Failed to stop!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/service/restart" : {
+      "post" : {
+        "tags" : [ "System - Health" ],
+        "summary" : "Service ReStart",
+        "operationId" : "restart",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Service is not ready."
+          },
+          "200" : {
+            "description" : "Service ReStart",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/service/echo" : {
+      "get" : {
+        "tags" : [ "System - Echo" ],
+        "summary" : "Get Echo back",
+        "operationId" : "getHealth_1",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Echo Not OK."
+          },
+          "200" : {
+            "description" : "Echo OK",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "System - Echo" ],
+        "summary" : "Service Echo",
+        "operationId" : "remoteEcho",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EchoData"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "404" : {
+            "description" : "Service unable to do Echo!"
+          },
+          "200" : {
+            "description" : "Service Echo",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Service unable to deserialize!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/service/echo/world" : {
+      "post" : {
+        "tags" : [ "System - Echo" ],
+        "summary" : "Service Echo World",
+        "operationId" : "remoteEchoWorld",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EchoData"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "404" : {
+            "description" : "Service unable to do Echo World!"
+          },
+          "400" : {
+            "description" : "Service unable to deserialize!"
+          },
+          "200" : {
+            "description" : "Service Echo World",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/reservation/save" : {
+      "post" : {
+        "tags" : [ "State Machine Example: Reservation API" ],
+        "summary" : "Save Reservation",
+        "operationId" : "saveReservation",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReservationEntity"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "404" : {
+            "description" : "Unable to Save Reservation"
+          },
+          "200" : {
+            "description" : "Reservation Saved!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/reservation/reset/customer/{customerId}/reservation/{reservationId}" : {
+      "post" : {
+        "tags" : [ "State Machine Example: Reservation API" ],
+        "summary" : "State Machine Demo 0 - RESET Reservation STATE",
+        "operationId" : "resetReservation",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "reservationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Reservation State Reset!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to Reset Reservation State"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/reservation/event/{event}/customer/{customerId}/reservation/{reservationId}" : {
+      "post" : {
+        "tags" : [ "State Machine Example: Reservation API" ],
+        "summary" : "State Machine Demo 2 - Event",
+        "operationId" : "eventHandlingRequest",
+        "parameters" : [ {
+          "name" : "event",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "reservationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Unable to update Reservation for the Event!"
+          },
+          "200" : {
+            "description" : "Reservation updated with Event!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/processProducts" : {
+      "post" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Process Product",
+        "operationId" : "processProduct",
+        "parameters" : [ {
+          "name" : "x-csrf-header",
+          "in" : "header",
+          "description" : "CSRF-HEADER",
+          "schema" : {
+            "type" : "string",
+            "default" : "X-XSRF-TOKEN"
+          }
+        }, {
+          "name" : "x-csrf-param",
+          "in" : "header",
+          "description" : "CSRF-PARAM",
+          "schema" : {
+            "type" : "string",
+            "default" : "_csrf"
+          }
+        }, {
+          "name" : "x-csrf-token",
+          "in" : "header",
+          "description" : "CSRF-TOKEN",
+          "schema" : {
+            "type" : "string",
+            "default" : "2072dc75-d126-4442-a006-1f657c8973c2"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PaymentDetails"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Process the payment",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "You are not authorized to view the resource",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StandardResponse"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Accessing the resource you were trying to reach is forbidden",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StandardResponse"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "The resource you were trying to reach is not found",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StandardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/create" : {
+      "post" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Create Product",
+        "operationId" : "createProduct",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Product"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "404" : {
+            "description" : "Unable to Create the Product"
+          },
+          "200" : {
+            "description" : "Create the Product",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/payment/processPayments" : {
+      "post" : {
+        "tags" : [ "Secured Payments API" ],
+        "summary" : "Process Payments",
+        "operationId" : "processPayments",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PaymentDetails"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Process the payment",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to process the payment"
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/order/save" : {
+      "post" : {
+        "tags" : [ "Order API" ],
+        "summary" : "Save Order",
+        "operationId" : "saveOrder",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OrderEntity"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Order Saved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to Save Order"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/order/process/reset/customer/{customerId}/order/{orderId}" : {
+      "post" : {
+        "tags" : [ "Order Process API" ],
+        "summary" : "State Machine Demo 0 - RESET ORDER STATE",
+        "operationId" : "resetOrder",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "orderId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Unable to Reset Order State"
+          },
+          "200" : {
+            "description" : "Order State Reset!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/order/process/event/{event}/customer/{customerId}/order/{orderId}" : {
+      "post" : {
+        "tags" : [ "Order Process API" ],
+        "summary" : "State Machine Demo 2 - Event",
+        "operationId" : "eventHandlingRequest_1",
+        "parameters" : [ {
+          "name" : "event",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "orderId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Order updated with Event!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to update Order for the Event!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/order/process/credit/customer/{customerId}/order/{orderId}" : {
+      "post" : {
+        "tags" : [ "Order Process API" ],
+        "summary" : "State Machine Demo 1 - Credit Approval",
+        "operationId" : "creditCheckingRequest",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "orderId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Order Send for Credit Approval!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to Send Order for Credit Approval!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/topic2/{message}" : {
+      "post" : {
+        "tags" : [ "Kafka Producer Controller" ],
+        "summary" : "Send the Message to Kafka Fusion Topic 2",
+        "operationId" : "sendMessage2Topic2",
+        "parameters" : [ {
+          "name" : "message",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Message Send to Kafka Fusion Topic 2!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to send Message to Kafka Fusion Topic 2!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/topic1/{message}" : {
+      "post" : {
+        "tags" : [ "Kafka Producer Controller" ],
+        "summary" : "Send the Message to Kafka Fusion Topic 1",
+        "operationId" : "sendMessage2Topic1",
+        "parameters" : [ {
+          "name" : "message",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Message Send to Kafka Fusion Topic 1!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to send Message to Kafka Fusion Topic 1!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/streams/stop" : {
+      "post" : {
+        "tags" : [ "Kafka Streams Controller" ],
+        "summary" : "Stop Product Transformer - Stream Processing",
+        "operationId" : "stopProductStream",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product Transformer Stream Processing Stopped!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to stop Product Transformer Stream Processing!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/streams/start" : {
+      "post" : {
+        "tags" : [ "Kafka Streams Controller" ],
+        "summary" : "Start Product Transformer - Stream Processing",
+        "operationId" : "startProductStream",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Unable to start Product Transformer Stream Processing!"
+          },
+          "200" : {
+            "description" : "Product Transformer Stream Processing Started!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/stop/{listenerId}" : {
+      "post" : {
+        "tags" : [ "Kafka Listener Controller" ],
+        "summary" : "Stop the Kafka Fusion Listener for Topic",
+        "operationId" : "stop",
+        "parameters" : [ {
+          "name" : "listenerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Kafka Listener for Topic Failed to stop!"
+          },
+          "200" : {
+            "description" : "Kafka Listener for Topic stopped!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/stop/all" : {
+      "post" : {
+        "tags" : [ "Kafka Listener Controller" ],
+        "summary" : "Stop the Kafka Fusion Listener for ALL Topic",
+        "operationId" : "stop_1",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Kafka Listener for ALL Topic stopped!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Kafka Listener for ALL Topic Failed to stop!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/start/{listenerId}" : {
+      "post" : {
+        "tags" : [ "Kafka Listener Controller" ],
+        "summary" : "Start the Kafka Fusion Listener for Topic",
+        "operationId" : "start",
+        "parameters" : [ {
+          "name" : "listenerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Kafka Listener for Topic Failed to start!"
+          },
+          "200" : {
+            "description" : "Kafka Listener for Topic started!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/start/all" : {
+      "post" : {
+        "tags" : [ "Kafka Listener Controller" ],
+        "summary" : "Start the Kafka Fusion Listener for ALL Topics",
+        "operationId" : "start_1",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Kafka Listener for ALL Topic Failed to start!"
+          },
+          "200" : {
+            "description" : "Kafka Listener for ALL Topic started!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/cdc/product" : {
+      "post" : {
+        "tags" : [ "Kafka CDC Controller" ],
+        "summary" : "Setup PostgreSQL for Streaming Product data to Topic",
+        "operationId" : "dbProductSetup",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Unable to setup Product Table for Streaming"
+          },
+          "200" : {
+            "description" : "Product Table setup for Streaming!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/cart/add" : {
+      "post" : {
+        "tags" : [ "Cart API" ],
+        "summary" : "Add Item to Cart",
+        "operationId" : "addToCart",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Cart"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Add the Cart Item",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to Add the Cart Item"
+          }
+        }
+      }
+    },
+    "/root" : {
+      "get" : {
+        "tags" : [ "service-boot-strap" ],
+        "operationId" : "home",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/video/{videoName}" : {
+      "get" : {
+        "tags" : [ "System - Resources" ],
+        "summary" : "Show the Video",
+        "operationId" : "getVideoFiles",
+        "parameters" : [ {
+          "name" : "videoName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Error Retrieving the Video"
+          },
+          "200" : {
+            "description" : "Video Retrieved",
+            "content" : {
+              "application/html" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/tokens/refresh" : {
+      "get" : {
+        "tags" : [ "System - Tokens" ],
+        "summary" : "Generate Refresh Tokens",
+        "operationId" : "generate",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Auth & Refresh Token Generation Failed!"
+          },
+          "200" : {
+            "description" : "Auth & Refresh Tokens Generated",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/tokens/publickey" : {
+      "get" : {
+        "tags" : [ "System - Tokens" ],
+        "summary" : "Get the Public Key",
+        "operationId" : "getPublicKey",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Public Key Retrieval Failed!"
+          },
+          "200" : {
+            "description" : "Public Key Retrieved",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/service/ready" : {
+      "get" : {
+        "tags" : [ "System - Health" ],
+        "summary" : "Service Readiness Check",
+        "operationId" : "isReady",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Service is not ready."
+          },
+          "200" : {
+            "description" : "Service Readiness Check",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/service/live" : {
+      "get" : {
+        "tags" : [ "System - Health" ],
+        "summary" : "Health Check of the Service",
+        "operationId" : "getHealth",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Health Check OK",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Service is in bad health."
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/service/home" : {
+      "get" : {
+        "tags" : [ "System - Health" ],
+        "summary" : "Service Home",
+        "operationId" : "apiHome",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Service is not ready."
+          },
+          "200" : {
+            "description" : "Service Home",
+            "content" : {
+              "application/text" : { }
+            }
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/service/beans" : {
+      "get" : {
+        "tags" : [ "System - Health" ],
+        "summary" : "Get All the Beans",
+        "operationId" : "listBeans",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List All the Beans",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Unable to get the Beans"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/reservation/customer/{customerId}" : {
+      "get" : {
+        "tags" : [ "State Machine Example: Reservation API" ],
+        "summary" : "Get The Reservation for the Customer",
+        "operationId" : "fetchReservation",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Invalid Reservation ID"
+          },
+          "200" : {
+            "description" : "Reservation Request Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/reservation/customer/{customerId}/reservation/{reservationId}" : {
+      "get" : {
+        "tags" : [ "State Machine Example: Reservation API" ],
+        "summary" : "Get The Reservation for the Customer by Reservation ID",
+        "operationId" : "fetchReservation_1",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "reservationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Invalid Reservation ID"
+          },
+          "200" : {
+            "description" : "Reservation Request Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/reservation/all" : {
+      "get" : {
+        "tags" : [ "State Machine Example: Reservation API" ],
+        "summary" : "Get The Reservations",
+        "operationId" : "fetchAllReservations",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Invalid Reservation ID"
+          },
+          "200" : {
+            "description" : "Reservation Request Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/status/{productId}" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Get the Product By Product UUID",
+        "operationId" : "getProductStatus",
+        "parameters" : [ {
+          "name" : "productId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product Retrieved for status check",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Product ID."
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/search/product/{productName}" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Search Product By Product Name",
+        "operationId" : "searchProductsByName",
+        "parameters" : [ {
+          "name" : "productName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product(s) Found!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Find the Product(s)!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/search/product/{productName}/price/{productPrice}" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Search Product By Product Name",
+        "operationId" : "searchProductsByNameAndPrice",
+        "parameters" : [ {
+          "name" : "productName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "productPrice",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "number"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product(s) Found!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Find the Product(s)!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/search/product/{productName}/price/{productPrice}/location/{location}" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Search Product By Product Name, Location and Price Equal To",
+        "operationId" : "searchProductsByNameAndPriceAndLocation",
+        "parameters" : [ {
+          "name" : "productName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "productPrice",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "number"
+          }
+        }, {
+          "name" : "location",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product(s) Found!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Find the Product(s)!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/search/product/{productName}/location/{location}/price/{productPrice}" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Search Product By Product Name & Location and Price Greater Than",
+        "operationId" : "findProductsAndPriceGreaterThan",
+        "parameters" : [ {
+          "name" : "productName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "location",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "productPrice",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "number"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product(s) Found!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Find the Product(s)!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/search/price/{price}" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Search Product By Product Price Greater Than or Equal To",
+        "operationId" : "searchProductsByPrice",
+        "parameters" : [ {
+          "name" : "price",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "number"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product(s) Found!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Find the Product(s)!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/search/active/" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Search Active Products",
+        "operationId" : "searchActiveProducts",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product(s) Found!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Find the Product(s)!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/all/leak" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Get All the Products",
+        "operationId" : "getAllProductsWithLeak",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List All the Product",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Product Reference No."
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/all/" : {
+      "get" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Get All the Products",
+        "operationId" : "getAllProducts",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "List All the Product",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Product Reference No."
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/payment/status/{referenceNo}" : {
+      "get" : {
+        "tags" : [ "Secured Payments API" ],
+        "summary" : "Check the Payment status",
+        "operationId" : "getStatus",
+        "parameters" : [ {
+          "name" : "referenceNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Invalid Payment Reference No."
+          },
+          "200" : {
+            "description" : "Payment Status Check",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/order/process/customer/{customerId}" : {
+      "get" : {
+        "tags" : [ "Order Process API" ],
+        "summary" : "Get The Order for the Customer",
+        "operationId" : "fetchOrder",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Order Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Order ID"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/order/process/customer/{customerId}/order/{orderId}" : {
+      "get" : {
+        "tags" : [ "Order Process API" ],
+        "summary" : "Get The Order for the Customer by Order ID",
+        "operationId" : "fetchOrder_1",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "orderId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Order Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Order ID"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/order/customer/{customerId}" : {
+      "get" : {
+        "tags" : [ "Order API" ],
+        "summary" : "Get The Order for the Customer",
+        "operationId" : "fetchOrder_2",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Order Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Order ID"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/order/all" : {
+      "get" : {
+        "tags" : [ "Order API" ],
+        "summary" : "Get The Orders",
+        "operationId" : "fetchAllOrders",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Order Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Order ID"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/streams/product/{uuid}" : {
+      "get" : {
+        "tags" : [ "Kafka Streams Controller" ],
+        "summary" : "Query a product by uuid",
+        "operationId" : "queryProduct",
+        "parameters" : [ {
+          "name" : "uuid",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Query Product By UUID Success",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Query Product By UUID Failed!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/streams/product/all" : {
+      "get" : {
+        "tags" : [ "Kafka Streams Controller" ],
+        "summary" : "Query a product by uuid",
+        "operationId" : "queryProductAll",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Query Product By UUID Success",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Query Product By UUID Failed!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/sse/topic2/stream" : {
+      "get" : {
+        "tags" : [ "Kafka SSE Controller" ],
+        "summary" : "Start the Kafka Stream Listener for Topic 2",
+        "operationId" : "stream2",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Kafka Stream Listener for Topic 2 Failed to start!"
+          },
+          "200" : {
+            "description" : "Kafka Stream Listener for Topic 2 started!",
+            "content" : {
+              "text/event-stream" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/sse/topic1/stream" : {
+      "get" : {
+        "tags" : [ "Kafka SSE Controller" ],
+        "summary" : "Start the Kafka Stream Listener for Topic 1",
+        "operationId" : "stream1",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Kafka Stream Listener for Topic 1 Failed to start!"
+          },
+          "200" : {
+            "description" : "Kafka Stream Listener for Topic 1 started!",
+            "content" : {
+              "text/event-stream" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/consumers/topic/{topic}" : {
+      "get" : {
+        "tags" : [ "Kafka Listener Controller" ],
+        "summary" : "Start the Kafka Fusion Listener for a Topic",
+        "operationId" : "getConsumers",
+        "parameters" : [ {
+          "name" : "topic",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Kafka Listener for a Topic started!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Kafka Listener for a Topic Failed to start!"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/kafka/cdc/" : {
+      "get" : {
+        "tags" : [ "Kafka CDC Controller" ],
+        "summary" : "List All Connectors Registered with Kafka Connect",
+        "operationId" : "getAllConnectors",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Unable to retrieve all the Connectors"
+          },
+          "200" : {
+            "description" : "Retrieved All Connectors registered!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/images/{imageName}" : {
+      "get" : {
+        "tags" : [ "System - Resources" ],
+        "summary" : "Show the Image",
+        "operationId" : "getImageFiles",
+        "parameters" : [ {
+          "name" : "imageName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Error Retrieving the Image"
+          },
+          "200" : {
+            "description" : "Image Retrieved",
+            "content" : {
+              "application/image" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/files/{fileName}" : {
+      "get" : {
+        "tags" : [ "System - Resources" ],
+        "summary" : "Show the File",
+        "operationId" : "getHtmlFiles",
+        "parameters" : [ {
+          "name" : "fileName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Error Retrieving the File"
+          },
+          "200" : {
+            "description" : "File Retrieved",
+            "content" : {
+              "application/html" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/country/geo/page/{page}/size/{size}" : {
+      "get" : {
+        "tags" : [ "Pagination Example: Country API" ],
+        "summary" : "Get All Geo Countries by Page Number and Page Size",
+        "operationId" : "fetchCountriesByPageAndSize",
+        "parameters" : [ {
+          "name" : "page",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "size",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "Invalid Page and Size!."
+          },
+          "200" : {
+            "description" : "Geo Countries Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/country/geo/all/" : {
+      "get" : {
+        "tags" : [ "Pagination Example: Country API" ],
+        "summary" : "Get All the Geo Countries",
+        "operationId" : "fetchAllGeoCountries",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "No Data Found"
+          },
+          "200" : {
+            "description" : "List All the Geo Countries",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/country/all/" : {
+      "get" : {
+        "tags" : [ "Pagination Example: Country API" ],
+        "summary" : "Get All the Countries",
+        "operationId" : "fetchAlCountries",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "400" : {
+            "description" : "No Data Found"
+          },
+          "200" : {
+            "description" : "List All the Countries",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/config/map" : {
+      "get" : {
+        "tags" : [ "System - Config" ],
+        "summary" : "Show the StandardConfig Settings ",
+        "operationId" : "getConfigMap",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Show the StandardConfig Settings",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "404" : {
+            "description" : "Service StandardConfig is not ready."
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/config/log" : {
+      "get" : {
+        "tags" : [ "System - Config" ],
+        "summary" : "Show Service Log Levels",
+        "operationId" : "log",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Service Log Level Check",
+            "content" : {
+              "application/text" : { }
+            }
+          },
+          "404" : {
+            "description" : "Service is not ready."
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/config/env" : {
+      "get" : {
+        "tags" : [ "System - Config" ],
+        "summary" : "Show the Environment Settings ",
+        "operationId" : "getEnv",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Service Env is not ready."
+          },
+          "200" : {
+            "description" : "Show the environment Settings",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/cart/customer/{customerId}" : {
+      "get" : {
+        "tags" : [ "Cart API" ],
+        "summary" : "Get The Cart for the Customer",
+        "operationId" : "fetchCart",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Cart Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Cart ID"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/cart/customer/{customerId}/price/{price}" : {
+      "get" : {
+        "tags" : [ "Cart API" ],
+        "summary" : "Get The Cart For Items Price Greater Than",
+        "operationId" : "fetchCartForItems",
+        "parameters" : [ {
+          "name" : "customerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "price",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "number"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Cart Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Cart ID"
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/cart/all" : {
+      "get" : {
+        "tags" : [ "Cart API" ],
+        "summary" : "Get The Carts",
+        "operationId" : "fetchCarts",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Cart Retrieved!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Invalid Cart ID"
+          }
+        }
+      }
+    },
+    "/actuator" : {
+      "get" : {
+        "tags" : [ "Actuator" ],
+        "summary" : "Actuator root web endpoint",
+        "operationId" : "links",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/vnd.spring-boot.actuator.v3+json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object",
+                    "additionalProperties" : {
+                      "$ref" : "#/components/schemas/Link"
+                    }
+                  }
+                }
+              },
+              "application/vnd.spring-boot.actuator.v2+json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object",
+                    "additionalProperties" : {
+                      "$ref" : "#/components/schemas/Link"
+                    }
+                  }
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object",
+                    "additionalProperties" : {
+                      "$ref" : "#/components/schemas/Link"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actuator/health" : {
+      "get" : {
+        "tags" : [ "Actuator" ],
+        "summary" : "Actuator web endpoint 'health'",
+        "operationId" : "health",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/vnd.spring-boot.actuator.v3+json" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              },
+              "application/vnd.spring-boot.actuator.v2+json" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actuator/health/**" : {
+      "get" : {
+        "tags" : [ "Actuator" ],
+        "summary" : "Actuator web endpoint 'health-path'",
+        "operationId" : "health-path",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/vnd.spring-boot.actuator.v3+json" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              },
+              "application/vnd.spring-boot.actuator.v2+json" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              },
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ms-cache/api/v1/product/{productId}" : {
+      "delete" : {
+        "tags" : [ "Product API" ],
+        "summary" : "Delete Product",
+        "operationId" : "deleteProduct",
+        "parameters" : [ {
+          "name" : "productId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Product Deleted",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to Delete the Product"
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/payment/cancel/{referenceNo}" : {
+      "delete" : {
+        "tags" : [ "Secured Payments API" ],
+        "summary" : "Cancel Payment",
+        "operationId" : "cancel",
+        "parameters" : [ {
+          "name" : "referenceNo",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "404" : {
+            "description" : "Unable to Cancel the Payment"
+          },
+          "200" : {
+            "description" : "Payment Cancelled",
+            "content" : {
+              "application/json" : { }
+            }
+          }
+        },
+        "security" : [ {
+          "bearer-key" : [ ]
+        } ]
+      }
+    },
+    "/ms-cache/api/v1/kafka/cdc/{connectorName}" : {
+      "delete" : {
+        "tags" : [ "Kafka CDC Controller" ],
+        "summary" : "Delete Connector Registered with Kafka Connect",
+        "operationId" : "deleteConnector",
+        "parameters" : [ {
+          "name" : "connectorName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization Bearer Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Refresh-Token",
+          "in" : "header",
+          "description" : "Authorization Refresh Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Deleted the registered Connector!",
+            "content" : {
+              "application/json" : { }
+            }
+          },
+          "400" : {
+            "description" : "Unable to delete the registered Connector"
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "ProductEntity" : {
+        "required" : [ "productDetails", "productLocationZipCode", "productName", "productPrice" ],
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "productName" : {
+            "maxLength" : 32,
+            "minLength" : 3,
+            "type" : "string"
+          },
+          "productDetails" : {
+            "maxLength" : 64,
+            "minLength" : 5,
+            "type" : "string"
+          },
+          "productPrice" : {
+            "type" : "number"
+          },
+          "productLocationZipCode" : {
+            "pattern" : "^[0-9]{5}\\b",
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "EchoData" : {
+        "type" : "object",
+        "properties" : {
+          "word" : {
+            "type" : "string"
+          },
+          "day" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "requestTime" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "CustomerAddress" : {
+        "type" : "object",
+        "properties" : {
+          "street" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "zipCode" : {
+            "type" : "string"
+          },
+          "landmark" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          }
+        }
+      },
+      "FlightReservationEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "passengerName" : {
+            "type" : "string"
+          },
+          "gender" : {
+            "type" : "string"
+          },
+          "flightId" : {
+            "type" : "string"
+          },
+          "airlines" : {
+            "type" : "string"
+          },
+          "fromCity" : {
+            "type" : "string"
+          },
+          "toCity" : {
+            "type" : "string"
+          },
+          "journeyDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "rate" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "flightReservationNo" : {
+            "type" : "string"
+          },
+          "pnr" : {
+            "type" : "string"
+          },
+          "reservationState" : {
+            "type" : "string",
+            "enum" : [ "RESERVATION_REQUEST_RECEIVED", "RESERVATION_REQUIRED", "IN_PROGRESS", "RESERVATION_INVALID", "RESERVATION_INITIALIZED", "ROLLBACK", "ROLLBACK_ACK_IN_PROGRESS", "ROLLBACK_COMPLETED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_ROLLBACK", "ROLLBACK_IN_PROGRESS", "SUSPENDED", "ERROR", "RESERVATION_TERMINATED", "RESERVATION_COMPLETED", "HOTEL_CHOICE", "RENTAL_CHOICE", "FLIGHT_CHOICE", "HOTEL_BOOKING_INIT", "HOTEL_BOOKING_REQUEST", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_CANCELLED", "RENTAL_BOOKING_INIT", "RENTAL_BOOKING_REQUEST", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_CANCELLED", "FLIGHT_BOOKING_INIT", "FLIGHT_BOOKING_REQUEST", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_CANCELLED", "PAYMENT_REQUEST_INIT", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "SEND_INVOICE", "SEND_INVOICE_END", "SEND_TRAVEL_DETAILS", "SEND_TRAVEL_DETAILS_DONE", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "statusReasons" : {
+            "type" : "string"
+          },
+          "totalCost" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "HotelReservationEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "hotelId" : {
+            "type" : "string"
+          },
+          "hotelName" : {
+            "type" : "string"
+          },
+          "days" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "persons" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "rate" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reservationState" : {
+            "type" : "string",
+            "enum" : [ "RESERVATION_REQUEST_RECEIVED", "RESERVATION_REQUIRED", "IN_PROGRESS", "RESERVATION_INVALID", "RESERVATION_INITIALIZED", "ROLLBACK", "ROLLBACK_ACK_IN_PROGRESS", "ROLLBACK_COMPLETED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_ROLLBACK", "ROLLBACK_IN_PROGRESS", "SUSPENDED", "ERROR", "RESERVATION_TERMINATED", "RESERVATION_COMPLETED", "HOTEL_CHOICE", "RENTAL_CHOICE", "FLIGHT_CHOICE", "HOTEL_BOOKING_INIT", "HOTEL_BOOKING_REQUEST", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_CANCELLED", "RENTAL_BOOKING_INIT", "RENTAL_BOOKING_REQUEST", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_CANCELLED", "FLIGHT_BOOKING_INIT", "FLIGHT_BOOKING_REQUEST", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_CANCELLED", "PAYMENT_REQUEST_INIT", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "SEND_INVOICE", "SEND_INVOICE_END", "SEND_TRAVEL_DETAILS", "SEND_TRAVEL_DETAILS_DONE", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "hotelReservationNo" : {
+            "type" : "string"
+          },
+          "totalCost" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "RentalReservationEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "primaryDriver" : {
+            "type" : "string"
+          },
+          "rentalId" : {
+            "type" : "string"
+          },
+          "rentalName" : {
+            "type" : "string"
+          },
+          "rentalType" : {
+            "type" : "string",
+            "enum" : [ "CAR", "BIKE", "SUV", "FAMILY_VAN", "SPORTS_CAR" ]
+          },
+          "days" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "rentalVehicleLicense" : {
+            "type" : "string"
+          },
+          "rate" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reservationState" : {
+            "type" : "string",
+            "enum" : [ "RESERVATION_REQUEST_RECEIVED", "RESERVATION_REQUIRED", "IN_PROGRESS", "RESERVATION_INVALID", "RESERVATION_INITIALIZED", "ROLLBACK", "ROLLBACK_ACK_IN_PROGRESS", "ROLLBACK_COMPLETED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_ROLLBACK", "ROLLBACK_IN_PROGRESS", "SUSPENDED", "ERROR", "RESERVATION_TERMINATED", "RESERVATION_COMPLETED", "HOTEL_CHOICE", "RENTAL_CHOICE", "FLIGHT_CHOICE", "HOTEL_BOOKING_INIT", "HOTEL_BOOKING_REQUEST", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_CANCELLED", "RENTAL_BOOKING_INIT", "RENTAL_BOOKING_REQUEST", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_CANCELLED", "FLIGHT_BOOKING_INIT", "FLIGHT_BOOKING_REQUEST", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_CANCELLED", "PAYMENT_REQUEST_INIT", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "SEND_INVOICE", "SEND_INVOICE_END", "SEND_TRAVEL_DETAILS", "SEND_TRAVEL_DETAILS_DONE", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "statusReasons" : {
+            "type" : "string"
+          },
+          "rentalReservationNo" : {
+            "type" : "string"
+          },
+          "totalCost" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ReservationEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "customerId" : {
+            "type" : "string"
+          },
+          "currency" : {
+            "type" : "string"
+          },
+          "totalValue" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "hotelReservationList" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/HotelReservationEntity"
+            }
+          },
+          "rentalReservationList" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RentalReservationEntity"
+            }
+          },
+          "flightReservationList" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FlightReservationEntity"
+            }
+          },
+          "customerAddress" : {
+            "$ref" : "#/components/schemas/CustomerAddress"
+          },
+          "payment" : {
+            "$ref" : "#/components/schemas/ReservationPaymentEntity"
+          },
+          "reservationState" : {
+            "type" : "string",
+            "enum" : [ "RESERVATION_REQUEST_RECEIVED", "RESERVATION_REQUIRED", "IN_PROGRESS", "RESERVATION_INVALID", "RESERVATION_INITIALIZED", "ROLLBACK", "ROLLBACK_ACK_IN_PROGRESS", "ROLLBACK_COMPLETED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_ROLLBACK", "ROLLBACK_IN_PROGRESS", "SUSPENDED", "ERROR", "RESERVATION_TERMINATED", "RESERVATION_COMPLETED", "HOTEL_CHOICE", "RENTAL_CHOICE", "FLIGHT_CHOICE", "HOTEL_BOOKING_INIT", "HOTEL_BOOKING_REQUEST", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_CANCELLED", "RENTAL_BOOKING_INIT", "RENTAL_BOOKING_REQUEST", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_CANCELLED", "FLIGHT_BOOKING_INIT", "FLIGHT_BOOKING_REQUEST", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_CANCELLED", "PAYMENT_REQUEST_INIT", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "SEND_INVOICE", "SEND_INVOICE_END", "SEND_TRAVEL_DETAILS", "SEND_TRAVEL_DETAILS_DONE", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "IN_PROGRESS", "SUSPENDED", "INVALID_REQUEST", "ROLLBACK", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_ROLLBACK", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "rollbackOnFailure" : {
+            "type" : "boolean"
+          },
+          "totalBookings" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalRollbacks" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reservationHistory" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ReservationStateHistoryEntity"
+            }
+          },
+          "state" : {
+            "type" : "string",
+            "writeOnly" : true,
+            "enum" : [ "RESERVATION_REQUEST_RECEIVED", "RESERVATION_REQUIRED", "IN_PROGRESS", "RESERVATION_INVALID", "RESERVATION_INITIALIZED", "ROLLBACK", "ROLLBACK_ACK_IN_PROGRESS", "ROLLBACK_COMPLETED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_ROLLBACK", "ROLLBACK_IN_PROGRESS", "SUSPENDED", "ERROR", "RESERVATION_TERMINATED", "RESERVATION_COMPLETED", "HOTEL_CHOICE", "RENTAL_CHOICE", "FLIGHT_CHOICE", "HOTEL_BOOKING_INIT", "HOTEL_BOOKING_REQUEST", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_CANCELLED", "RENTAL_BOOKING_INIT", "RENTAL_BOOKING_REQUEST", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_CANCELLED", "FLIGHT_BOOKING_INIT", "FLIGHT_BOOKING_REQUEST", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_CANCELLED", "PAYMENT_REQUEST_INIT", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "SEND_INVOICE", "SEND_INVOICE_END", "SEND_TRAVEL_DETAILS", "SEND_TRAVEL_DETAILS_DONE", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "reservationId" : {
+            "type" : "string"
+          },
+          "allAcksReceived" : {
+            "type" : "boolean"
+          },
+          "reservationResult" : {
+            "type" : "string",
+            "writeOnly" : true,
+            "enum" : [ "IN_PROGRESS", "SUSPENDED", "INVALID_REQUEST", "ROLLBACK", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_ROLLBACK", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ReservationNotes" : {
+        "type" : "object",
+        "properties" : {
+          "sourceState" : {
+            "type" : "string"
+          },
+          "targetState" : {
+            "type" : "string"
+          },
+          "transitionEvent" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ReservationPaymentEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "transactionId" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ReservationStateHistoryEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "sourceState" : {
+            "type" : "string",
+            "enum" : [ "RESERVATION_REQUEST_RECEIVED", "RESERVATION_REQUIRED", "IN_PROGRESS", "RESERVATION_INVALID", "RESERVATION_INITIALIZED", "ROLLBACK", "ROLLBACK_ACK_IN_PROGRESS", "ROLLBACK_COMPLETED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_ROLLBACK", "ROLLBACK_IN_PROGRESS", "SUSPENDED", "ERROR", "RESERVATION_TERMINATED", "RESERVATION_COMPLETED", "HOTEL_CHOICE", "RENTAL_CHOICE", "FLIGHT_CHOICE", "HOTEL_BOOKING_INIT", "HOTEL_BOOKING_REQUEST", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_CANCELLED", "RENTAL_BOOKING_INIT", "RENTAL_BOOKING_REQUEST", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_CANCELLED", "FLIGHT_BOOKING_INIT", "FLIGHT_BOOKING_REQUEST", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_CANCELLED", "PAYMENT_REQUEST_INIT", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "SEND_INVOICE", "SEND_INVOICE_END", "SEND_TRAVEL_DETAILS", "SEND_TRAVEL_DETAILS_DONE", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "targetState" : {
+            "type" : "string",
+            "enum" : [ "RESERVATION_REQUEST_RECEIVED", "RESERVATION_REQUIRED", "IN_PROGRESS", "RESERVATION_INVALID", "RESERVATION_INITIALIZED", "ROLLBACK", "ROLLBACK_ACK_IN_PROGRESS", "ROLLBACK_COMPLETED", "HOTEL_BOOKING_ROLLBACK", "RENTAL_BOOKING_ROLLBACK", "FLIGHT_BOOKING_ROLLBACK", "ROLLBACK_IN_PROGRESS", "SUSPENDED", "ERROR", "RESERVATION_TERMINATED", "RESERVATION_COMPLETED", "HOTEL_CHOICE", "RENTAL_CHOICE", "FLIGHT_CHOICE", "HOTEL_BOOKING_INIT", "HOTEL_BOOKING_REQUEST", "HOTEL_BOOKING_CONFIRMED", "HOTEL_BOOKING_DECLINED", "HOTEL_BOOKING_CANCELLED", "RENTAL_BOOKING_INIT", "RENTAL_BOOKING_REQUEST", "RENTAL_BOOKING_CONFIRMED", "RENTAL_BOOKING_DECLINED", "RENTAL_BOOKING_CANCELLED", "FLIGHT_BOOKING_INIT", "FLIGHT_BOOKING_REQUEST", "FLIGHT_BOOKING_CONFIRMED", "FLIGHT_BOOKING_DECLINED", "FLIGHT_BOOKING_CANCELLED", "PAYMENT_REQUEST_INIT", "PAYMENT_APPROVED", "PAYMENT_DECLINED", "SEND_INVOICE", "SEND_INVOICE_END", "SEND_TRAVEL_DETAILS", "SEND_TRAVEL_DETAILS_DONE", "TRIP_CONFIRMED", "TRIP_CANCELLED" ]
+          },
+          "transitionEvent" : {
+            "type" : "string",
+            "enum" : [ "AUTO_TRANSITION_EVENT", "START_ROLLBACK_EVENT", "ROLLBACK_EVENT", "ROLLBACK_COMPLETE_EVENT", "RESERVATION_VALIDATION_EVENT", "RESERVATION_INIT_EVENT", "HOTEL_BOOKING_REQUEST_EVENT", "HOTEL_BOOKING_CONFIRMED_EVENT", "HOTEL_BOOKING_DECLINED_EVENT", "HOTEL_ROLLBACK_EVENT", "HOTEL_BOOKING_CANCELLED_EVENT", "HOTEL_BOOKING_COMPLETED_EVENT", "HOTEL_ROLLBACK_ACK_EVENT", "RENTAL_BOOKING_REQUEST_EVENT", "RENTAL_BOOKING_CONFIRMED_EVENT", "RENTAL_BOOKING_DECLINED_EVENT", "RENTAL_ROLLBACK_EVENT", "RENTAL_BOOKING_CANCELLED_EVENT", "RENTAL_BOOKING_COMPLETED_EVENT", "RENTAL_ROLLBACK_ACK_EVENT", "FLIGHT_BOOKING_REQUEST_EVENT", "FLIGHT_BOOKING_CONFIRMED_EVENT", "FLIGHT_BOOKING_DECLINED_EVENT", "FLIGHT_ROLLBACK_EVENT", "FLIGHT_BOOKING_CANCELLED_EVENT", "FLIGHT_BOOKING_COMPLETED_EVENT", "FLIGHT_ROLLBACK_ACK_EVENT", "PAYMENT_REQUEST_EVENT", "PAYMENT_CONFIRMED_EVENT", "PAYMENT_DECLINED_EVENT", "SEND_INVOICE_EVENT", "SEND_TRAVEL_DETAILS_EVENT", "TRIP_CONFIRMED_EVENT", "TRIP_CANCELLED_EVENT", "FAILURE_EVENT" ]
+          },
+          "aggregateVersionNo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "notes" : {
+            "$ref" : "#/components/schemas/ReservationNotes"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "CardDetails" : {
+        "type" : "object",
+        "properties" : {
+          "cardNumber" : {
+            "type" : "string"
+          },
+          "holderName" : {
+            "type" : "string"
+          },
+          "expiryMonth" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "expiryYear" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "cardCode" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "cardType" : {
+            "type" : "string",
+            "enum" : [ "MASTER", "VISA", "DISCOVER", "AMERICAN_EXPRESS" ]
+          }
+        }
+      },
+      "PaymentDetails" : {
+        "type" : "object",
+        "properties" : {
+          "transactionId" : {
+            "type" : "string"
+          },
+          "transactionDate" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "orderValue" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "paymentType" : {
+            "type" : "string",
+            "enum" : [ "CREDIT_CARD", "DEBIT_CARD", "NET_BANKING", "UPI", "PAYTM", "GOOGLE_PAY" ]
+          },
+          "cardDetails" : {
+            "$ref" : "#/components/schemas/CardDetails"
+          }
+        }
+      },
+      "StandardResponse" : {
+        "type" : "object",
+        "properties" : {
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "payload" : {
+            "type" : "object"
+          }
+        }
+      },
+      "Product" : {
+        "required" : [ "productLocationZipCode", "productName", "productPrice" ],
+        "type" : "object",
+        "properties" : {
+          "productName" : {
+            "maxLength" : 32,
+            "minLength" : 3,
+            "type" : "string"
+          },
+          "productDetails" : {
+            "maxLength" : 64,
+            "minLength" : 5,
+            "type" : "string"
+          },
+          "productPrice" : {
+            "type" : "number"
+          },
+          "productLocationZipCode" : {
+            "pattern" : "^\\d{1,5}$",
+            "type" : "string"
+          }
+        }
+      },
+      "OrderEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "customerId" : {
+            "type" : "string"
+          },
+          "currency" : {
+            "type" : "string"
+          },
+          "totalOrderValue" : {
+            "type" : "number"
+          },
+          "orderItems" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OrderItemEntity"
+            }
+          },
+          "shippingAddress" : {
+            "$ref" : "#/components/schemas/ShippingAddress"
+          },
+          "payment" : {
+            "$ref" : "#/components/schemas/OrderPaymentEntity"
+          },
+          "orderState" : {
+            "type" : "string",
+            "enum" : [ "ORDER_RECEIVED", "IN_PROGRESS", "ORDER_COMPLETED", "ERROR", "JOIN_SHIPMENT", "SUSPENDED", "ORDER_INITIALIZED", "CREDIT_CHOICE", "CREDIT_CHECKING", "CREDIT_APPROVED", "CREDIT_DENIED", "PAYMENT_PROCESSING", "PAYMENT_CONFIRMED", "PAYMENT_DECLINED", "PACKING_FORK", "ORDER_PACKAGING_START", "ORDER_PACKAGING_DONE", "SEND_BILL_START", "SEND_BILL_DONE", "READY_TO_SHIP_JOIN", "SHIPPED", "IN_TRANSIT", "REACHED_DESTINATION", "CANCELLED", "RETURNED", "DELIVERED" ]
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "IN_PROGRESS", "SUSPENDED", "CREDIT_APPROVED", "CREDIT_DENIED", "PAYMENT_CONFIRMED", "PAYMENT_DECLINED", "CANCELLED", "RETURNED", "DELIVERED" ]
+          },
+          "orderHistory" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OrderStateHistoryEntity"
+            }
+          },
+          "state" : {
+            "type" : "string",
+            "writeOnly" : true,
+            "enum" : [ "ORDER_RECEIVED", "IN_PROGRESS", "ORDER_COMPLETED", "ERROR", "JOIN_SHIPMENT", "SUSPENDED", "ORDER_INITIALIZED", "CREDIT_CHOICE", "CREDIT_CHECKING", "CREDIT_APPROVED", "CREDIT_DENIED", "PAYMENT_PROCESSING", "PAYMENT_CONFIRMED", "PAYMENT_DECLINED", "PACKING_FORK", "ORDER_PACKAGING_START", "ORDER_PACKAGING_DONE", "SEND_BILL_START", "SEND_BILL_DONE", "READY_TO_SHIP_JOIN", "SHIPPED", "IN_TRANSIT", "REACHED_DESTINATION", "CANCELLED", "RETURNED", "DELIVERED" ]
+          },
+          "orderResult" : {
+            "type" : "string",
+            "writeOnly" : true,
+            "enum" : [ "IN_PROGRESS", "SUSPENDED", "CREDIT_APPROVED", "CREDIT_DENIED", "PAYMENT_CONFIRMED", "PAYMENT_DECLINED", "CANCELLED", "RETURNED", "DELIVERED" ]
+          },
+          "orderId" : {
+            "type" : "string"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "OrderItemEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "productId" : {
+            "type" : "string"
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "quantity" : {
+            "type" : "number"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "OrderNotes" : {
+        "type" : "object",
+        "properties" : {
+          "sourceState" : {
+            "type" : "string"
+          },
+          "targetState" : {
+            "type" : "string"
+          },
+          "transitionEvent" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          }
+        }
+      },
+      "OrderPaymentEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "transactionId" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "OrderStateHistoryEntity" : {
+        "type" : "object",
+        "properties" : {
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uuid" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "sourceState" : {
+            "type" : "string",
+            "enum" : [ "ORDER_RECEIVED", "IN_PROGRESS", "ORDER_COMPLETED", "ERROR", "JOIN_SHIPMENT", "SUSPENDED", "ORDER_INITIALIZED", "CREDIT_CHOICE", "CREDIT_CHECKING", "CREDIT_APPROVED", "CREDIT_DENIED", "PAYMENT_PROCESSING", "PAYMENT_CONFIRMED", "PAYMENT_DECLINED", "PACKING_FORK", "ORDER_PACKAGING_START", "ORDER_PACKAGING_DONE", "SEND_BILL_START", "SEND_BILL_DONE", "READY_TO_SHIP_JOIN", "SHIPPED", "IN_TRANSIT", "REACHED_DESTINATION", "CANCELLED", "RETURNED", "DELIVERED" ]
+          },
+          "targetState" : {
+            "type" : "string",
+            "enum" : [ "ORDER_RECEIVED", "IN_PROGRESS", "ORDER_COMPLETED", "ERROR", "JOIN_SHIPMENT", "SUSPENDED", "ORDER_INITIALIZED", "CREDIT_CHOICE", "CREDIT_CHECKING", "CREDIT_APPROVED", "CREDIT_DENIED", "PAYMENT_PROCESSING", "PAYMENT_CONFIRMED", "PAYMENT_DECLINED", "PACKING_FORK", "ORDER_PACKAGING_START", "ORDER_PACKAGING_DONE", "SEND_BILL_START", "SEND_BILL_DONE", "READY_TO_SHIP_JOIN", "SHIPPED", "IN_TRANSIT", "REACHED_DESTINATION", "CANCELLED", "RETURNED", "DELIVERED" ]
+          },
+          "transitionEvent" : {
+            "type" : "string",
+            "enum" : [ "AUTO_TRANSITION_EVENT", "CREDIT_CHECKING_EVENT", "CREDIT_APPROVED_EVENT", "CREDIT_DECLINED_EVENT", "PAYMENT_INIT_EVENT", "PAYMENT_APPROVED_EVENT", "PAYMENT_DECLINED_EVENT", "PACKAGE_FORK_EVENT", "PACKAGE_INIT_EVENT", "PACKAGE_EVENT", "ORDER_SEND_BILL_EVENT", "ORDER_READY_TO_SHIP_EVENT", "ORDER_SHIPPED_EVENT", "ORDER_IN_TRANSIT_EVENT", "SEND_FOR_DELIVERY_EVENT", "ORDER_CANCELLED_EVENT", "ORDER_DELIVERED_EVENT", "ORDER_RETURNED_EVENT", "FAILURE_EVENT" ]
+          },
+          "orderVersion" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "notes" : {
+            "$ref" : "#/components/schemas/OrderNotes"
+          },
+          "time" : {
+            "type" : "string"
+          },
+          "active" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ShippingAddress" : {
+        "type" : "object",
+        "properties" : {
+          "street" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "zipCode" : {
+            "type" : "string"
+          },
+          "landmark" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Cart" : {
+        "required" : [ "customerId", "productId" ],
+        "type" : "object",
+        "properties" : {
+          "customerId" : {
+            "type" : "string"
+          },
+          "productId" : {
+            "type" : "string"
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "quantity" : {
+            "type" : "number"
+          }
+        }
+      },
+      "Link" : {
+        "type" : "object",
+        "properties" : {
+          "href" : {
+            "type" : "string"
+          },
+          "templated" : {
+            "type" : "boolean"
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "bearer-key" : {
+        "type" : "http",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}
