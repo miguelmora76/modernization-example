@@ -15,7 +15,7 @@
  */
 package io.fusion.air.microservice.adapters.statemachine.order.core;
 // Custom
-import io.fusion.air.microservice.adapters.statemachine.order.config.OrderStateChangeInterceptor;
+import io.fusion.air.microservice.adapters.statemachine.order.config.OrderHistoryService;
 import io.fusion.air.microservice.adapters.statemachine.order.config.OrderStateDetails;
 import io.fusion.air.microservice.domain.entities.order.OrderEntity;
 import io.fusion.air.microservice.domain.exceptions.InputDataException;
@@ -25,13 +25,8 @@ import io.fusion.air.microservice.domain.statemachine.order.OrderEvent;
 import io.fusion.air.microservice.domain.statemachine.order.OrderState;
 // Spring
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.messaging.Message;
-import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 // Spring State Machine
-import org.springframework.statemachine.StateMachine;
-import org.springframework.statemachine.config.StateMachineFactory;
-import org.springframework.statemachine.support.DefaultStateMachineContext;
 // Java
 import org.slf4j.Logger;
 import org.springframework.web.context.annotation.RequestScope;
@@ -59,14 +54,13 @@ public class OrderStateMachineManager implements OrderStateMachineService {
     // Set Logger -> Lookup will automatically determine the class name.
     private static final Logger log = getLogger(lookup().lookupClass());
 
-    @Autowired
-    private StateMachineFactory<OrderState, OrderEvent> stateMachineFactory;
 
-    @Autowired
-    private OrderStateChangeInterceptor orderStateChangeInterceptor;
 
     @Autowired
     private OrderStateDetails orderStateDetails;
+
+    @Autowired
+    private OrderHistoryService orderHistoryService;
 
     /**
      * STEP 1:
@@ -251,84 +245,40 @@ public class OrderStateMachineManager implements OrderStateMachineService {
      * @param order
      */
     private void sendEvent(OrderEvent event, OrderEntity order) {
-       validateInputs(event, order);
-       orderStateDetails.addOrder(order);
-       orderStateDetails.setEvent(event);
-        // Restore the state Machine based on Order ID
-        StateMachine<OrderState, OrderEvent> sm = restoreStateMachine(order);
-        // Create Message with the Order Event and Set the Order ID in the Header
-        Message mesg = MessageBuilder.withPayload(event)
-                .setHeader(OrderConstants.ORDER_ID_HEADER, order.getOrderId())
-                // This is NOT Required as Order is set as an Extended State
-                // Check Restore State Machine Method
-                // .setHeader(OrderConstants.ORDER_HEADER, order)
-                .build();
-        // Send the Message to the State Machine
-        // System.out.println("[0][1][1] - OrderStateMachineManager: "+event.name());
-        sm.sendEvent(mesg);
+        validateInputs(event, order);
+        sendEvent(order, List.of(event));
     }
 
     /**
-     * Send Multiple Events
-     * @param order
-     * @param events
+     * Send one or more events to the order. Events in the same call share one in-memory run of the
+     * life cycle (needed for the parallel packaging / billing tasks), starting from the persisted state.
      */
-    private void sendEvent(OrderEntity order, List<OrderEvent> events ) {
+    private void sendEvent(OrderEntity order, List<OrderEvent> events) {
         validateInputs(events, order);
-        // Restore the state Machine based on Order ID
-        StateMachine<OrderState, OrderEvent> sm = restoreStateMachine(order);
+        log.info("Restore Order Flow For Order Id = "+order.getOrderId()+" OrderState = "+order.getOrderState());
         orderStateDetails.addOrder(order);
-        // Send Multiple Events
+        OrderFlow.Session session = OrderFlow.restore(order.getOrderState(),
+                OrderFlow.creditCheckRequired(order.getTotalOrderValue()));
         for(OrderEvent event : events) {
             orderStateDetails.setEvent(event);
-            // Create Message with the Order Event and Set the Order ID in the Header
-            Message mesg = MessageBuilder.withPayload(event)
-                    .setHeader(OrderConstants.ORDER_ID_HEADER, order.getOrderId())
-                    .build();
-            // Send the Message to the State Machine
-            // System.out.println("[0][1][1] - OrderStateMachineManager: " + event.name());
-            sm.sendEvent(mesg);
+            for(OrderFlow.Step step : session.send(event)) {
+                saveStep(order, step);
+            }
         }
     }
 
-    /**
-     * Return the State Machine with Current Order State
-     *
-     * @param order
-     * @return
-     */
-    private StateMachine<OrderState, OrderEvent> restoreStateMachine(OrderEntity order) {
-        if(order == null) {
-            throw new InputDataException("Invalid Order (null) to Restore the State Machine!");
+    /** Record one entered state in the order history (a failure to save is logged, as before, and does not stop the flow). */
+    private void saveStep(OrderEntity order, OrderFlow.Step step) {
+        OrderState source = (step.source() != null) ? step.source() : order.getOrderState();
+        try {
+            orderHistoryService.saveOrderHistory(source, step.target(), step.label(), order, step.notes());
+        } catch (Exception e) {
+            log.error("ERROR saving the order history! "+e.getMessage(), e);
+        } finally {
+            log.info("CHANGE ORDER STATE FROM >> [{}] TO ({})  Based on Event <{}>", source, step.target(), step.label());
         }
-        log.info("Restore State Machine For Order Id = "+order.getOrderId()+" OrderState = "+order.getOrderState());
-        StateMachine<OrderState, OrderEvent> sm = stateMachineFactory.getStateMachine(order.getOrderId());
-        // Stop The State Machine
-        sm.stop();
-        // Set the State (Order) retrieved from the Database
-        sm.getStateMachineAccessor()
-            .doWithAllRegions(sma -> {
-                // Add State Change Interceptor
-                sma.addStateMachineInterceptor(orderStateChangeInterceptor);
-                // Set the Current Order State with State Machine
-                sma.resetStateMachine(new DefaultStateMachineContext<>(order.getOrderState(),
-                            null, null, null));
-                }
-            );
-        // Set the Order in the Extended State of the State Machine
-        sm.getExtendedState().getVariables().put(OrderConstants.ORDER_HEADER, order);
-        // Start the State Machine with new Order State (Set from DB)
-        sm.start();
-        // Return the State  Machine
-        return sm;
     }
 
-    /**
-     * Validate Inputs
-     * @param event
-     * @param order
-     * @return
-     */
     private boolean validateInputs(OrderEvent event, OrderEntity order) {
         if(event == null) {
             throw new InputDataException("Invalid OrderEvent! to Send Event");

@@ -53,7 +53,7 @@ Recipe output that was wrong or incomplete: half-converted security config; vers
 
 ## Open risks
 
-- **spring-statemachine**: 4.0.2 is still the newest release on Maven Central (checked 2026-12-06), so there is nothing to upgrade to. I believe it targets Spring 6, not 7, and have not confirmed its maintenance status; it works in testing but is the weakest dependency. Replacing it is a design decision, not a version bump.
+- **spring-statemachine** is gone (stage 7): the order and reservation life cycles are plain code (`OrderFlow`, `ReservationFlow`) that reproduce the library's recorded behaviour exactly, quirks included (see `docs/stage-7-statemachine.md`). The quirks are now explicit and can be removed deliberately in a later step.
 - **Debezium 3.7.1.Final**: the jar is only a compile dependency; the connector actually runs inside Kafka Connect and was never exercised against a real one. The version the app bundles should match the one deployed in Kafka Connect.
 - **JJWT 0.13.0** still pulls Jackson 2 (`com.fasterxml.jackson.core`) onto the classpath next to Jackson 3. The old quirk where `generateToken` ignored its subject/issuer arguments was fixed in stage 6.
 - The Redis cache serializer uses unrestricted default typing (same as before); use an allow-list if Redis is ever untrusted.

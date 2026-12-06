@@ -15,24 +15,18 @@
  */
 package io.fusion.air.microservice.adapters.statemachine.reservation.core;
 // Custom
-import io.fusion.air.microservice.adapters.statemachine.reservation.config.ReservationStateChangeInterceptor;
+import io.fusion.air.microservice.adapters.statemachine.reservation.config.ReservationHistoryService;
 import io.fusion.air.microservice.adapters.statemachine.reservation.config.ReservationStateDetails;
 import io.fusion.air.microservice.domain.entities.reservation.ReservationEntity;
 import io.fusion.air.microservice.domain.exceptions.InputDataException;
 import io.fusion.air.microservice.domain.ports.services.ReservationStateMachineService;
-import io.fusion.air.microservice.domain.statemachine.reservation.ReservationConstants;
 import io.fusion.air.microservice.domain.statemachine.reservation.ReservationEvent;
 import io.fusion.air.microservice.domain.statemachine.reservation.ReservationState;
 // Spring
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.messaging.Message;
-import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.annotation.RequestScope;
 // Spring State Machine
-import org.springframework.statemachine.StateMachine;
-import org.springframework.statemachine.config.StateMachineFactory;
-import org.springframework.statemachine.support.DefaultStateMachineContext;
 // Java
 import java.util.List;
 import org.slf4j.Logger;
@@ -61,10 +55,8 @@ public class ReservationStateMachineManager implements ReservationStateMachineSe
     private static final Logger log = getLogger(lookup().lookupClass());
 
     @Autowired
-    private StateMachineFactory<ReservationState, ReservationEvent> stateMachineFactory;
+    private ReservationHistoryService reservationHistoryService;
 
-    @Autowired
-    private ReservationStateChangeInterceptor reservationStateChangeInterceptor;
 
     /**
      * Check for Valid Reservation
@@ -291,81 +283,45 @@ public class ReservationStateMachineManager implements ReservationStateMachineSe
     // =======================================================================================================
 
     /**
-     * Send Message/Event to State Machine
+     * Send an event to the reservation: apply the life cycle rules to the persisted state and
+     * record each entered state in the reservation history.
      * @param event
      * @param reservation
      */
     public void sendEvent(ReservationEvent event, ReservationEntity reservation) {
-       validateInputs(event, reservation);
-        // Restore the state Machine based on Reservation ID
-        StateMachine<ReservationState, ReservationEvent> sm = restoreStateMachine(reservation);
-        // Create Message with the reservation Event and Set the Reservation ID in the Header
-        Message mesg = MessageBuilder.withPayload(event)
-                .setHeader(ReservationConstants.RESERVATION_ID_HEADER, reservation.getReservationId())
-                .build();
-        // Send the Message to the State Machine
-        log.info("SENDING MESSAGE >> "+event.name());
-        sm.sendEvent(mesg);
+        validateInputs(event, reservation);
+        sendEvent(reservation, List.of(event));
     }
 
-    /**
-     * Send Multiple Events
-     * @param reservation
-     * @param events
-     */
-    private void sendEvent(ReservationEntity reservation, List<ReservationEvent> events ) {
+    private void sendEvent(ReservationEntity reservation, List<ReservationEvent> events) {
         validateInputs(events, reservation);
-        // Restore the state Machine based on Reservation ID
-        StateMachine<ReservationState, ReservationEvent> sm = restoreStateMachine(reservation);
-        // Send Multiple Events
+        log.info("Restore Reservation Flow For Reservation Id = "+reservation.getReservationId()
+                +" ReservationState = "+reservation.getReservationState());
+        ReservationFlow.Facts facts = new ReservationFlow.Facts(
+                reservation.isValidReservations(),
+                reservation.isHotelReservationRequired(),
+                reservation.isRentalReservationRequired(),
+                reservation.isFlightReservationRequired(),
+                reservation.isAllAcksReceived());
         for(ReservationEvent event : events) {
-            // Create Message with the Reservation Event and Set the Reservation ID in the Header
-            Message mesg = MessageBuilder.withPayload(event)
-                    .setHeader(ReservationConstants.RESERVATION_ID_HEADER, reservation.getReservationId())
-                    .build();
-            // Send the Message to the State Machine
-            sm.sendEvent(mesg);
+            log.info("SENDING MESSAGE >> "+event.name());
+            for(ReservationFlow.Step step : ReservationFlow.fire(reservation.getReservationState(), event, facts)) {
+                saveStep(reservation, step);
+            }
         }
     }
 
-    /**
-     * Return the State Machine with Current reservation State
-     *
-     * @param reservation
-     * @return
-     */
-    private StateMachine<ReservationState, ReservationEvent> restoreStateMachine(ReservationEntity reservation) {
-        if(reservation == null) {
-            throw new InputDataException("Invalid Reservation (null) to Restore the State Machine!");
+    /** Record one entered state in the reservation history (a failure to save is logged, as before). */
+    private void saveStep(ReservationEntity reservation, ReservationFlow.Step step) {
+        try {
+            reservationHistoryService.saveReservationHistory(step.source(), step.target(), step.label(), reservation, step.notes());
+        } catch (Exception e) {
+            log.error("ERROR saving the reservation history! "+e.getMessage(), e);
+        } finally {
+            log.info("CHANGE RESERVATION STATE FROM >> [{}] TO ({})  Based on Event <{}>", step.source(), step.target(), step.label());
         }
-        log.info("Restore State Machine For Reservation Id = "+reservation.getReservationId()+" ReservationState = "+reservation.getReservationState());
-        StateMachine<ReservationState, ReservationEvent> sm = stateMachineFactory.getStateMachine(reservation.getReservationId());
-        // Stop The State Machine
-        sm.stop();
-        // Set the State (Reservation) retrieved from the Database
-        sm.getStateMachineAccessor()
-            .doWithAllRegions(sma -> {
-                // Add State Change Interceptor
-                sma.addStateMachineInterceptor(reservationStateChangeInterceptor);
-                // Set the Current Reservation State with State Machine
-                sma.resetStateMachine(new DefaultStateMachineContext<>(reservation.getReservationState(),
-                            null, null, null));
-                }
-            );
-        // Set the Reservation in the Extended State of the State Machine
-        sm.getExtendedState().getVariables().put(ReservationConstants.RESERVATION_HEADER, reservation);
-        // Start the State Machine with new Reservation State (Set from DB)
-        sm.start();
-        // Return the State  Machine
-        return sm;
     }
 
-    /**
-     * Validate Inputs
-     * @param event
-     * @param reservation
-     * @return
-     */
     private boolean validateInputs(ReservationEvent event, ReservationEntity reservation) {
         if(event == null) {
             throw new InputDataException("Invalid ReservationEvent! to Send Event");
