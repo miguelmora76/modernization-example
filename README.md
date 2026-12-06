@@ -12,3 +12,5 @@ with AI assistance, in small verified steps. Every stage is a branch plus a tag,
 
 The code is Apache-2.0 and copyright Araf Karsh Hamid (see the license headers). This repository is an independent modernization
 exercise and is not endorsed by the original author. Dependency versions reflect what was current on 2026-12-06.
+
+- **Original project README:** [`docs/ORIGINAL-README.md`](docs/ORIGINAL-README.md) (unchanged, from `main`).
