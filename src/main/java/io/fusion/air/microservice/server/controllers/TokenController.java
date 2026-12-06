@@ -15,12 +15,10 @@
  */
 package io.fusion.air.microservice.server.controllers;
 
-import io.fusion.air.microservice.adapters.security.AuthorizationRequired;
 import io.fusion.air.microservice.adapters.security.TokenManager;
 import io.fusion.air.microservice.domain.exceptions.*;
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
-import io.fusion.air.microservice.adapters.security.AuthorizeRequestAspect;
-import io.fusion.air.microservice.adapters.security.ValidateRefreshToken;
+import io.fusion.air.microservice.adapters.security.JwtAuthorizationFilter;
 import io.fusion.air.microservice.security.CryptoKeyGenerator;
 import io.fusion.air.microservice.security.JsonWebToken;
 import io.fusion.air.microservice.server.config.ServiceConfiguration;
@@ -87,7 +85,6 @@ public class TokenController extends AbstractController {
 	@Value("${server.token.refresh.expiry:1800000}")
 	private long tokenRefreshExpiry;
 
-	@AuthorizationRequired(role = "User")
 	@Operation(summary = "Get the Public Key", security = { @SecurityRequirement(name = "bearer-key") })
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200",
@@ -141,7 +138,6 @@ public class TokenController extends AbstractController {
 	 * 5. Returns the Tokens in the Header
 	 * @return
 	 */
-	@ValidateRefreshToken(role = "User")
 	@Operation(summary = "Generate Refresh Tokens", security = { @SecurityRequirement(name = "bearer-key") })
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200",
@@ -157,8 +153,8 @@ public class TokenController extends AbstractController {
 		log.info(name()+"|Request to Generate Refresh Tokens... ");
 
 		// Step 1:
-		//  final String authToken = getToken(request.getHeader(AuthorizeRequestAspect.AUTH_TOKEN));
-		final String refreshToken = getToken(request.getHeader(AuthorizeRequestAspect.REFRESH_TOKEN));
+		//  final String authToken = getToken(request.getHeader(JwtAuthorizationFilter.AUTH_TOKEN));
+		final String refreshToken = getToken(request.getHeader(JwtAuthorizationFilter.REFRESH_TOKEN));
 		String subject = jsonWebToken.getSubjectFromToken(refreshToken);
 
 		// Claims authTokenClaims = jwtUtil.getAllClaims(authToken);

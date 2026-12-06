@@ -15,6 +15,13 @@
  */
 package io.fusion.air.microservice.adapters.security;
 
+import io.fusion.air.microservice.security.JsonWebToken;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
+import java.util.List;
+
 import io.fusion.air.microservice.server.config.ServiceConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -49,18 +56,52 @@ public class WebSecurityConfiguration {
     @Autowired
     private ServiceConfiguration serviceConfig;
 
+    @Autowired
+    private JsonWebToken jwtUtil;
+
+    @Autowired
+    private UserDetailsServiceImpl userDetailsService;
+
+    @Autowired
+    private ClaimsManager claimsManager;
+
+    @Autowired
+    @Qualifier("handlerExceptionResolver")
+    private HandlerExceptionResolver exceptionResolver;
+
+    /**
+     * Endpoint rules, first match wins; anything not listed is public (as before).
+     * Paths are relative to ${service.api.path}.
+     */
+    private List<EndpointRule> endpointRules() {
+        String api = serviceConfig.getServiceApiPath();
+        return List.of(
+                EndpointRule.auth(HttpMethod.GET,    api + ServiceConfiguration.CONFIG_PATH + "/env", "Admin"),
+                EndpointRule.auth(HttpMethod.GET,    api + ServiceConfiguration.CONFIG_PATH + "/log", "User"),
+                EndpointRule.auth(HttpMethod.GET,    api + "/tokens/publickey", "User"),
+                EndpointRule.refresh(HttpMethod.GET, api + "/tokens/refresh"),
+                EndpointRule.auth(HttpMethod.POST,   api + ServiceConfiguration.HEALTH_PATH + "/restart", "Admin"),
+                EndpointRule.auth(HttpMethod.GET,    api + ServiceConfiguration.HEALTH_PATH + "/home", "User"),
+                EndpointRule.auth(HttpMethod.DELETE, api + "/product/{productId}", "User"),
+                // the former controllers.secured package: any valid token, any role
+                EndpointRule.auth(null,              api + "/payment/**", null));
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         // Forces All Request to be Secured (HTTPS)
         // http.requiresChannel().anyRequest().requiresSecure();
         String apiPath = serviceConfig.getApiDocPath();
         // Spring Security 5 allowed requests that matched no rule; Spring Security 6 denies them.
-        // This service authorizes through JWT checks in AuthorizeRequestAspect, so keep the filter-level
+        // This service authorizes through the JwtAuthorizationFilter above, so keep the filter-level
         // behaviour unchanged by making the old implicit default explicit.
         // NOTE: apiPath is the swagger-ui path, so the first rule has only ever covered Swagger.
         http.authorizeHttpRequests(requests -> requests
                 .requestMatchers(apiPath + "/**").permitAll()
                 .anyRequest().permitAll())
+                // JWT checks (formerly the AuthorizeRequestAspect) run inside the chain, before authorization
+                .addFilterBefore(new JwtAuthorizationFilter(endpointRules(), jwtUtil, userDetailsService, claimsManager,
+                        exceptionResolver), AuthorizationFilter.class)
                 // This configures exception handling, specifically specifying that when a user tries to access a page
                 // they're not authorized to view, they're redirected to "/403" (typically an "Access Denied" page).
                 .exceptionHandling(handling -> handling.accessDeniedPage("/403"));

@@ -17,7 +17,6 @@ package io.fusion.air.microservice.server.controllers;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import io.fusion.air.microservice.adapters.security.AuthorizationRequired;
 import io.fusion.air.microservice.domain.exceptions.InputDataException;
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
 import io.fusion.air.microservice.server.config.ServiceConfiguration;
@@ -146,7 +145,6 @@ public class HealthController extends AbstractController {
 	/**
 	 * Restart the Service
 	 */
-	@AuthorizationRequired(role = "Admin")
 	@Operation(summary = "Service ReStart", security = { @SecurityRequirement(name = "bearer-key") })
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200",
@@ -171,7 +169,6 @@ public class HealthController extends AbstractController {
 	 * @param request
 	 * @return
 	 */
-	@AuthorizationRequired(role = "User")
 	@Operation(summary = "Service Home", security = { @SecurityRequirement(name = "bearer-key") })
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200",

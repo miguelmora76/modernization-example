@@ -15,7 +15,6 @@
  */
 package io.fusion.air.microservice.adapters.controllers;
 
-import io.fusion.air.microservice.adapters.security.AuthorizationRequired;
 import io.fusion.air.microservice.domain.entities.order.ProductEntity;
 import io.fusion.air.microservice.domain.exceptions.*;
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
@@ -450,7 +449,6 @@ public class ProductControllerImpl extends AbstractController {
 	/**
 	 * Delete the Product
 	 */
-	@AuthorizationRequired(role = "User")
 	@Operation(summary = "Delete Product", security = { @SecurityRequirement(name = "bearer-key") })
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200",

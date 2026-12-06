@@ -18,7 +18,6 @@ package io.fusion.air.microservice.server.controllers;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
-import io.fusion.air.microservice.adapters.security.AuthorizationRequired;
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
 import io.fusion.air.microservice.server.config.ServiceConfiguration;
 import io.fusion.air.microservice.server.config.ServiceHelp;
@@ -74,7 +73,6 @@ public class ConfigController extends AbstractController {
 	 * @return
 	 * @throws Exception
 	 */
-	@AuthorizationRequired(role = "Admin")
 	@Operation(summary = "Show the Environment Settings ", security = { @SecurityRequirement(name = "bearer-key") })
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200",
@@ -126,7 +124,6 @@ public class ConfigController extends AbstractController {
 	 * Check the Current Log Levels
 	 * @return
 	 */
-	@AuthorizationRequired(role = "User")
 	@Operation(summary = "Show Service Log Levels", security = { @SecurityRequirement(name = "bearer-key") })
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200",

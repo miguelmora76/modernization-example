@@ -105,7 +105,7 @@ public class TokenManager {
 
         if(headers != null) {
             // headers.add("TX-TOKEN", "Bearer " + token);
-            headerManager.setResponseHeader(AuthorizeRequestAspect.TX_TOKEN, "Bearer " + token);
+            headerManager.setResponseHeader(JwtAuthorizationFilter.TX_TOKEN, "Bearer " + token);
         }
         return token;
     }
@@ -238,8 +238,8 @@ public class TokenManager {
         String authToken = tokens.get("token");
         String refreshTkn = tokens.get("refresh");
         if(headers != null) {
-            headerManager.setResponseHeader(AuthorizeRequestAspect.AUTH_TOKEN, "Bearer " + authToken);
-            headerManager.setResponseHeader(AuthorizeRequestAspect.REFRESH_TOKEN, "Bearer " + refreshTkn);
+            headerManager.setResponseHeader(JwtAuthorizationFilter.AUTH_TOKEN, "Bearer " + authToken);
+            headerManager.setResponseHeader(JwtAuthorizationFilter.REFRESH_TOKEN, "Bearer " + refreshTkn);
         }
         return tokens;
     }

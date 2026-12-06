@@ -15,7 +15,7 @@
  */
 package io.fusion.air.microservice.adapters.filters;
 
-import io.fusion.air.microservice.adapters.security.AuthorizeRequestAspect;
+import io.fusion.air.microservice.adapters.security.JwtAuthorizationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -102,13 +102,13 @@ public class HeaderManager {
         if(token != null) {
             response.setHeader(HttpHeaders.AUTHORIZATION, token);
         }
-        String refresh = request.getHeader(AuthorizeRequestAspect.REFRESH_TOKEN);
+        String refresh = request.getHeader(JwtAuthorizationFilter.REFRESH_TOKEN);
         if(refresh != null) {
-            response.setHeader(AuthorizeRequestAspect.REFRESH_TOKEN, refresh);
+            response.setHeader(JwtAuthorizationFilter.REFRESH_TOKEN, refresh);
         }
-        String txToken = request.getHeader(AuthorizeRequestAspect.TX_TOKEN);
+        String txToken = request.getHeader(JwtAuthorizationFilter.TX_TOKEN);
         if (txToken != null) {
-            response.setHeader(AuthorizeRequestAspect.TX_TOKEN, txToken);
+            response.setHeader(JwtAuthorizationFilter.TX_TOKEN, txToken);
         }
     }
 
@@ -131,7 +131,7 @@ public class HeaderManager {
      * @return
      */
     public static String getRefreshToken(HttpServletRequest request) {
-        String token = request.getHeader(AuthorizeRequestAspect.REFRESH_TOKEN);
+        String token = request.getHeader(JwtAuthorizationFilter.REFRESH_TOKEN);
         if(token != null) {
             token = token.replaceAll("Bearer", "");
         }
@@ -144,7 +144,7 @@ public class HeaderManager {
      * @return
      */
     public static String getTxToken(HttpServletRequest request) {
-        String token = request.getHeader(AuthorizeRequestAspect.TX_TOKEN);
+        String token = request.getHeader(JwtAuthorizationFilter.TX_TOKEN);
         if(token != null) {
             token = token.replaceAll("Bearer", "");
         }
@@ -181,9 +181,9 @@ public class HeaderManager {
             if (token != null) {
                 addIfAbsent(headers, HttpHeaders.AUTHORIZATION, token);
             }
-            String refresh = request.getHeader(AuthorizeRequestAspect.REFRESH_TOKEN);
+            String refresh = request.getHeader(JwtAuthorizationFilter.REFRESH_TOKEN);
             if (refresh != null) {
-                addIfAbsent(headers, AuthorizeRequestAspect.REFRESH_TOKEN, refresh);
+                addIfAbsent(headers, JwtAuthorizationFilter.REFRESH_TOKEN, refresh);
             }
             String txToken = request.getHeader("TX-TOKEN");
             if (txToken != null) {
