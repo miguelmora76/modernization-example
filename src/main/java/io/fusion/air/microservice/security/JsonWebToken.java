@@ -27,6 +27,7 @@ import io.jsonwebtoken.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 
 
@@ -418,12 +419,13 @@ public final class JsonWebToken {
 	public String generateToken(String _userId, String _issuer, long _expiryTime,
 								Map<String, Object> _claims, Key key, SignatureAlgorithm algorithm) {
 		long currentTime = System.currentTimeMillis();
+		// JJWT 0.11.5's setClaims() replaced the claims, silently dropping subject/issuer set before it.
+		// claims() now adds to them, so keep the old behaviour by not setting them here:
+		// subject and issuer must be present in _claims (see JsonWebTokenTest).
 		return Jwts.builder()
-				.setSubject(_userId)
-				.setIssuer(_issuer)
-				.setClaims(_claims)
-				.setIssuedAt(new Date(currentTime))
-				.setExpiration(new Date(currentTime + _expiryTime))
+				.claims(_claims)
+				.issuedAt(new Date(currentTime))
+				.expiration(new Date(currentTime + _expiryTime))
 				// Key Secret Key or Public/Private Key
 				.signWith(key, algorithm)
 				.compact();
@@ -507,7 +509,9 @@ public final class JsonWebToken {
      * @return
      */
     public String getAudienceFromToken(String _token) {
-        return getClaimFromToken(_token, Claims::getAudience);
+        // JJWT 0.12+ models "aud" as a Set; keep returning a single String (comma-joined if several)
+        return getClaimFromToken(_token, c -> c.getAudience() == null || c.getAudience().isEmpty()
+                ? null : String.join(",", c.getAudience()));
     }
 
 	/**
@@ -575,7 +579,7 @@ public final class JsonWebToken {
 				.parseClaimsJws(_token)
 				.getBody();
 		 */
-    	return (Claims) getJws(_token).getBody();
+    	return getJws(_token).getPayload();
     }
 
 	/**
@@ -583,12 +587,16 @@ public final class JsonWebToken {
 	 * @param _token
 	 * @return
 	 */
-	public Jws getJws(String _token) {
-		return Jwts.parserBuilder()
-				.setSigningKey(validatorKey)
-				.requireIssuer(issuer)
+	public Jws<Claims> getJws(String _token) {
+		JwtParserBuilder parser = Jwts.parser();
+		if (validatorKey instanceof SecretKey secretKey) {
+			parser.verifyWith(secretKey);
+		} else {
+			parser.verifyWith((PublicKey) validatorKey);
+		}
+		return parser.requireIssuer(issuer)
 				.build()
-				.parseClaimsJws(_token);
+				.parseSignedClaims(_token);
 	}
 	/**
 	 * Print Token Stats

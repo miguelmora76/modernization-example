@@ -102,4 +102,28 @@ class JsonWebTokenTest {
         String token = jwt.generateToken("jane.doe", "metarivu.com", JsonWebToken.EXPIRE_IN_FIVE_MINS, claims(true));
         assertThat(jwt.getAudienceFromToken(token)).isEqualTo("generic");
     }
+
+    /** RS256 path (private key signs, public key verifies). Key files go to a temp dir: the repo's own publicKey.pem has no private half. */
+    @Test
+    void publicPrivateKeyRoundTrip(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) {
+        io.fusion.air.microservice.server.config.ServiceConfiguration config =
+                org.mockito.Mockito.mock(io.fusion.air.microservice.server.config.ServiceConfiguration.class);
+        org.mockito.Mockito.when(config.getCryptoPublicKeyFile()).thenReturn(dir.resolve("pub.pem").toString());
+        org.mockito.Mockito.when(config.getCryptoPrivateKeyFile()).thenReturn(dir.resolve("priv.pem").toString());
+        org.mockito.Mockito.when(config.getServiceOrg()).thenReturn("metarivu.com");
+        org.mockito.Mockito.when(config.getServiceName()).thenReturn("svc");
+        JsonWebToken jwt = new JsonWebToken();
+        org.springframework.test.util.ReflectionTestUtils.setField(jwt, "serviceConfig", config);
+        try {
+            jwt.init(JsonWebToken.PUBLIC_KEY);
+            String token = jwt.generateToken("jane.doe", "metarivu.com", JsonWebToken.EXPIRE_IN_FIVE_MINS, claims(true));
+            assertThat(jwt.getSubjectFromToken(token)).isEqualTo("jane.doe");
+            assertThat(jwt.getAlgorithm().getValue()).isEqualTo("RS256");
+        } finally {
+            // CryptoKeyGenerator.writeKeyFiles() writes File.getName() into the working directory, ignoring the directory
+            // of the configured path (pre-existing quirk), so remove what it wrote there.
+            new java.io.File("pub.pem").delete();
+            new java.io.File("priv.pem").delete();
+        }
+    }
 }
