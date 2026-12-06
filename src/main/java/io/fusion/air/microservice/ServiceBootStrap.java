@@ -47,7 +47,7 @@ import org.springframework.util.unit.DataSize;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 
 import io.swagger.v3.oas.models.ExternalDocumentation;
@@ -67,7 +67,6 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 // Cache
 import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.web.filter.ForwardedHeaderFilter;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -319,17 +318,13 @@ public class ServiceBootStrap {
 		return serverList;
 	}
 
-	@Bean
-	ForwardedHeaderFilter forwardedHeaderFilter() {
-		return new ForwardedHeaderFilter();
-	}
 	/**
-	 * Returns the REST Template
+	 * Returns the REST Client
 	 * @return
 	 */
 	@Bean
-	public RestTemplate restTemplate() {
-		return new RestTemplate();
+	public RestClient restClient() {
+		return RestClient.create();
 	}
 
 	/**

@@ -15,78 +15,71 @@
  */
 package io.fusion.air.microservice.adapters.external;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import static java.lang.invoke.MethodHandles.lookup;
-import static java.util.Arrays.asList;
 import static org.slf4j.LoggerFactory.getLogger;
 
-import org.slf4j.Logger;
-
-import tools.jackson.databind.cfg.DateTimeFeature;
-import org.springframework.http.MediaType;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
-import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
-import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
-
-import tools.jackson.databind.ObjectMapper;
 import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
 import org.apache.hc.core5.util.Timeout;
+import org.slf4j.Logger;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+import tools.jackson.databind.cfg.DateTimeFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- *
+ * Thin wrapper around Spring's {@link RestClient} (replaces the RestTemplate subclass, which Spring
+ * Framework 7.1 deprecates for removal). Keeps the two calls the application uses.
  *
  * @author arafkarsh
  *
  */
 @Service
-public class RestClientService  extends RestTemplate {
+public class RestClientService {
 
     // Set Logger -> Lookup will automatically determine the class name.
     private static final Logger log = getLogger(lookup().lookupClass());
 
+    private final RestClient restClient;
+
     public RestClientService() {
-        // Set Object Mapper For Serialization
-        setMessageConverters(getDataConverters1());
-        // setMessageConverters(getDataConverters2());
-        // Set Factory to RestTemplate
-        // log.debug("Initialized RestClientService.... setRequestFactory()... 1");
-        // Spring throws Error with the Following method saying Apache HttpClient Not Found
-        // super.setRequestFactory(getHttpFactory());
+        this(RestClient.builder());
+    }
+
+    /** Builder injection point (tests bind a MockRestServiceServer to it). */
+    public RestClientService(RestClient.Builder builder) {
+        // Same JSON-only converter (accepting any media type) the RestTemplate subclass used.
+        this.restClient = builder.configureMessageConverters(c -> c.disableDefaults().withJsonConverter(getJsonConverter())).build();
         log.debug("Initialized RestClientService....");
     }
 
     /**
-     * Returns Converters 1
-     * @return
+     * HTTP GET, response body converted to the given type
      */
-    public List<HttpMessageConverter<?>> getDataConverters1() {
-        List<HttpMessageConverter<?>> messageConverters = new ArrayList<>();
-        JacksonJsonHttpMessageConverter converter =
-                new JacksonJsonHttpMessageConverter(getObjectMapper());
-        converter.setSupportedMediaTypes(
-                Collections.singletonList(MediaType.ALL));
-        messageConverters.add(converter);
-        return messageConverters;
+    public <T> T getForObject(String url, Class<T> responseType) {
+        return restClient.get().uri(url).retrieve().body(responseType);
     }
 
     /**
-     * Returns Converters 2
-     * @return
+     * HTTP POST of the request object (as JSON), response body converted to the given type
      */
-    public List<HttpMessageConverter<?>> getDataConverters2() {
-        return asList(
-                new JacksonJsonHttpMessageConverter(
-                        getObjectMapper())
-        );
+    public <T> T postForObject(String url, Object request, Class<T> responseType) {
+        return restClient.post().uri(url).contentType(MediaType.APPLICATION_JSON)
+                .body(request).retrieve().body(responseType);
+    }
+
+    private JacksonJsonHttpMessageConverter getJsonConverter() {
+        JacksonJsonHttpMessageConverter converter = new JacksonJsonHttpMessageConverter(getObjectMapper());
+        // JSON must be declared explicitly (withJsonConverter checks it); ALL keeps the old accept-anything behaviour.
+        converter.setSupportedMediaTypes(List.of(MediaType.APPLICATION_JSON, MediaType.ALL));
+        return converter;
     }
 
     /**
@@ -101,15 +94,12 @@ public class RestClientService  extends RestTemplate {
     }
 
     /**
-     * Return HttpComponentsClientHttpRequestFactory
-     * Spring throws Error saying Apache HttpClient Not Found1!!!!!
+     * Request factory backed by Apache HttpClient with 10s connect/read timeouts.
+     * Not used by default (as before); pass it to the builder via requestFactory() to enable.
+     * Spring Framework 7 removed setConnectTimeout()/setReadTimeout(): timeouts live on the HttpClient.
      * @return
-     * @deprecated
      */
     public HttpComponentsClientHttpRequestFactory getHttpFactory() {
-        log.debug("Initialized RestClientService.... setRequestFactory()... 2");
-        // Spring Framework 7 removed setConnectTimeout()/setReadTimeout() on the request factory:
-        // timeouts are configured on the Apache HttpClient connection manager instead.
         ConnectionConfig connectionConfig = ConnectionConfig.custom()
                 .setConnectTimeout(Timeout.ofMilliseconds(10000))
                 .setSocketTimeout(Timeout.ofMilliseconds(10000))
@@ -117,9 +107,7 @@ public class RestClientService  extends RestTemplate {
         PoolingHttpClientConnectionManager connectionManager = PoolingHttpClientConnectionManagerBuilder.create()
                 .setDefaultConnectionConfig(connectionConfig)
                 .build();
-        HttpComponentsClientHttpRequestFactory factory
-                = new HttpComponentsClientHttpRequestFactory(HttpClients.custom().setConnectionManager(connectionManager).build());
-        log.debug("Initialized RestClientService.... setRequestFactory()... 3");
-        return factory;
+        return new HttpComponentsClientHttpRequestFactory(
+                HttpClients.custom().setConnectionManager(connectionManager).build());
     }
 }

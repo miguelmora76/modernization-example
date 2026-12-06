@@ -24,7 +24,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.ResourceAccessException;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -67,7 +67,7 @@ public class KafkaConnectSetup {
     @Autowired
     private KafkaConnectConfig kafkaConnect;
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestClient restClient = RestClient.create();
 
     /**
      * List All the Connectors
@@ -75,7 +75,7 @@ public class KafkaConnectSetup {
      */
     public String[] listAllConnectors() {
         // String uri = "http://localhost:8083/connectors";
-        String[] connectors = restTemplate.getForObject(kafkaConnect.getConnectUrl(), String[].class);
+        String[] connectors = restClient.get().uri(kafkaConnect.getConnectUrl()).retrieve().body(String[].class);
         System.out.println(Arrays.toString(connectors));
         return connectors;
     }
@@ -91,7 +91,7 @@ public class KafkaConnectSetup {
         String uri = kafkaConnect.getConnectUrl() + _connectorName;
         String status = "Connector ("+_connectorName+") deleted successfully";
         try {
-            restTemplate.delete(uri);
+            restClient.delete().uri(uri).retrieve().toBodilessEntity();
             System.out.println(status);
             return status;
         } catch (HttpClientErrorException | ResourceAccessException e) {
@@ -182,12 +182,9 @@ public class KafkaConnectSetup {
         connectorPayload.put("name", "ms-272-products");
         connectorPayload.put("config", config);
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(connectorPayload, headers);
-
-        ResponseEntity<String> response = restTemplate.exchange(
-                kafkaConnect.getConnectUrl(), HttpMethod.POST, entity, String.class);
+        ResponseEntity<String> response = restClient.post().uri(kafkaConnect.getConnectUrl())
+                .contentType(MediaType.APPLICATION_JSON).body(connectorPayload)
+                .retrieve().toEntity(String.class);
         if (response.getStatusCode().is2xxSuccessful()) {
             System.out.println("Connector created successfully");
             return response.getStatusCode() + " Connector created successfully";

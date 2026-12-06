@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration scan="true" scanPeriod="120 seconds">
-	<springProperty scope="context" name="LOG_PATH" source="logging.path"/>
+	<springProperty scope="context" name="LOG_PATH" source="logging.file.path"/>
 	<springProperty scope="context" name="LOG_FILE" source="logging.file.name"/>
-	<springProperty scope="context" name="LOG_FILE_PATTERN" source="logging.pattern.rolling-file-name"/>
-	<springProperty scope="context" name="LOG_FILE_MAX_SIZE" source="logging.file.max-size"/>
-	<springProperty scope="context" name="LOG_FILE_MAX_HISTORY" source="logging.file.max-history"/>
-	<springProperty scope="context" name="LOG_FILE_SIZE_CAP" source="logging.file.total-size-cap"/>
+	<springProperty scope="context" name="LOG_FILE_PATTERN" source="logging.logback.rollingpolicy.file-name-pattern"/>
+	<springProperty scope="context" name="LOG_FILE_MAX_SIZE" source="logging.logback.rollingpolicy.max-file-size"/>
+	<springProperty scope="context" name="LOG_FILE_MAX_HISTORY" source="logging.logback.rollingpolicy.max-history"/>
+	<springProperty scope="context" name="LOG_FILE_SIZE_CAP" source="logging.logback.rollingpolicy.total-size-cap"/>
 
 
 	<!-- Define the Standard Output - Console Loggin -->

@@ -59,7 +59,7 @@ public abstract class AbstractController {
 	 * Returns the Service Name
 	 * @return
 	 */
-	public final  String name() {
+	public String name() {
 		if(serviceName == null) {
 			if(serviceConfig == null) {
 				log.debug("1|AC|TIME=|STATUS=Error|Class=|Msg=Error in Autowiring Service config!!!");
@@ -77,7 +77,7 @@ public abstract class AbstractController {
 	 * @param _msg
 	 * @return
 	 */
-	public final StandardResponse createSuccessResponse(String _msg) {
+	public StandardResponse createSuccessResponse(String _msg) {
 		return createSuccessResponse("200", _msg);
 	}
 
@@ -87,7 +87,7 @@ public abstract class AbstractController {
 	 * @param _msg
 	 * @return
 	 */
-	public final StandardResponse createSuccessResponse(String _statusCode, String _msg) {
+	public StandardResponse createSuccessResponse(String _statusCode, String _msg) {
 		String prefix = (serviceConfig != null) ? serviceConfig.getServiceAPIErrorPrefix() : "99";
 		StandardResponse stdResponse = new StandardResponse();
 		stdResponse.initSuccess(prefix + _statusCode, _msg);
@@ -100,7 +100,7 @@ public abstract class AbstractController {
 	 * @param request
 	 * @return
 	 */
-	public final String printRequestURI(HttpServletRequest request) {
+	public String printRequestURI(HttpServletRequest request) {
 		StringBuilder sb = new StringBuilder();
 		String[] req = request.getRequestURI().split("/");
 		sb.append("Params Size = "+req.length+" : ");

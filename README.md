@@ -1,3 +1,5 @@
+> **Modernization demo:** this fork walks the project from Java 8 / Spring Boot 2.7 to Java 25 / Spring Boot 4.2 in staged, tagged commits. See [MODERNIZATION.md](MODERNIZATION.md). The original project is at https://github.com/arafkarsh/ms-springboot-272-java-8.
+
 # Microservice Cache / Kafka Template
 
 ## Microservice Structure

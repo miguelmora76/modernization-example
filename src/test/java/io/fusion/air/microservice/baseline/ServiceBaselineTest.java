@@ -4,6 +4,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.context.ApplicationContext;
+import org.springframework.web.filter.ForwardedHeaderFilter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.kafka.test.context.EmbeddedKafka;
@@ -39,6 +42,9 @@ class ServiceBaselineTest {
 
     @Autowired
     private RestTestClient rest;
+
+    @Autowired
+    private ApplicationContext context;
 
     private String get(String path, HttpStatus expected) {
         return rest.get().uri(path).exchange()
@@ -99,6 +105,13 @@ class ServiceBaselineTest {
         ObjectNode order = (ObjectNode) JSON.readTree(resource("/order-new.json"));
         order.put("someFieldTheServerDoesNotKnow", "x");
         postJson(API + "/order/save", order.toString(), HttpStatus.OK);
+    }
+
+    /** Proxy headers (X-Forwarded-*) must still be honoured; now enabled by property, not by a hand-made bean. */
+    @Test
+    void forwardedHeaderFilterIsRegistered() {
+        assertThat(context.getBeansOfType(FilterRegistrationBean.class).values())
+                .anyMatch(r -> r.getFilter() instanceof ForwardedHeaderFilter);
     }
 
     private static String resource(String name) throws Exception {
